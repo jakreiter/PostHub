@@ -11,7 +11,7 @@ class PassHelperTools
     public static function randomString()
     {
 
-        srand((double)microtime() * 1000000);
+        srand((int) ((float) microtime() * 1000000));
         $has1 = '';
         $adj_num = count(self::$adjectives);
         $wor_num = count(self::$words);

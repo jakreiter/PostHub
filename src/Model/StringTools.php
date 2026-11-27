@@ -31,7 +31,7 @@ class StringTools
     {
         $sa = array('a', 'e', 'i', 'o', 'u', 'y', '4', '3', '8', '2', '9');
         $sp = array('b', 'c', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'm', 'n', 'p', 'r', 's', 't', 'v', 'w', 'z');
-        srand((double)microtime() * 1000000);
+        srand((int) ((float) microtime() * 1000000));
         $has1 = '';
         for ($i = 0; $i < ((rand() % 4) + 3); $i++) {
             $has1 = $has1 . $sp[rand() % count($sp)] . $sa[rand() % count($sa)];

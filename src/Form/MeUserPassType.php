@@ -31,14 +31,8 @@ class MeUserPassType extends AbstractType
                 'first_options' => ['label' => 'New password'],
                 'second_options' => ['label' => 'Repeat New Password'],
                 'constraints' => [
-                    new NotBlank([
-                        'message' => 'Please enter a password.',
-                    ]),
-                    new Length([
-                        'min' => $_ENV['MIN_PASSWORD_LENGTH'],
-                        //'minMessage' => 'Your password should be at least ' . $_ENV['MIN_PASSWORD_LENGTH'] . ' characters.',
-                        'max' => 4096,
-                    ]),
+                    new NotBlank(message: 'Please enter a password.'),
+                    new Length(min: $_ENV['MIN_PASSWORD_LENGTH'], max: 4096),
                 ],
             ])
     

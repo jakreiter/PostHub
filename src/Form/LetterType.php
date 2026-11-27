@@ -64,14 +64,14 @@ class LetterType extends AbstractType
                 'mapped' => false,
                 'required' => false,
                 'constraints' => [
-                    new File([
-                        'maxSize' => $_ENV['MAX_UPLOAD_FILE_SIZE'],
-                        'mimeTypes' => [
+                    new File(
+                        maxSize: $_ENV['MAX_UPLOAD_FILE_SIZE'],
+                        mimeTypes: [
                             'application/pdf',
                             'application/x-pdf',
                         ],
-                        'mimeTypesMessage' => 'Please upload a valid PDF document',
-                    ])
+                        mimeTypesMessage: 'Please upload a valid PDF document',
+                    ),
                 ],
             ])
             ->addEventListener(

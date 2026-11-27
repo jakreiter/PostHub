@@ -110,6 +110,43 @@ class AdminPageRenderingTest extends WebTestCase
         }
     }
 
+    public function testNewLetterFormUsesTheRichParameterWithQueryPrecedence(): void
+    {
+        $path = '/kadmin/letter/new';
+
+        $this->client->request('GET', $path);
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('form');
+        self::assertSelectorNotExists('h1');
+
+        $this->client->request('GET', $path.'?rich=1');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('h1', 'Create new letter');
+
+        $this->client->request('POST', $path, ['rich' => '1']);
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('h1', 'Create new letter');
+
+        $this->client->request('POST', $path.'?rich=0', ['rich' => '1']);
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('form');
+        self::assertSelectorNotExists('h1');
+    }
+
+    public function testLetterPaginationPreservesInvalidPageResponses(): void
+    {
+        $path = '/kadmin/letter/';
+
+        $this->client->request('GET', $path.'?page=1');
+        self::assertResponseIsSuccessful();
+
+        $this->client->request('GET', $path.'?page=invalid');
+        self::assertResponseStatusCodeSame(500);
+
+        $this->client->request('GET', $path.'?page[]=1');
+        self::assertResponseStatusCodeSame(400);
+    }
+
     public function testEntityRoutesResolveTheirExplicitIdentifiers(): void
     {
         $this->client->request('GET', '/kadmin/letter/show:'.$this->letterId);
@@ -146,7 +183,9 @@ class AdminPageRenderingTest extends WebTestCase
             ->setEnabled(true)
             ->setRoles(['ROLE_USER'])
             ->setNewEmail('changed@example.test')
-            ->setNewEmailToken('email-change-token');
+            ->setNewEmailToken('email-change-token')
+            ->setPassResetToken('password-reset-token')
+            ->setLastPassResetRequest(new \DateTime());
         $passwordHasher = static::getContainer()->get(UserPasswordHasherInterface::class);
         $owner->setPassword($passwordHasher->hashPassword($owner, 'test-password'));
         $organization->setOwner($owner);
@@ -187,6 +226,14 @@ class AdminPageRenderingTest extends WebTestCase
             $this->client->request('GET', $page);
             self::assertResponseIsSuccessful(sprintf('GET %s should render successfully.', $page));
         }
+
+        $this->client->request('GET', '/me/user/change_pass');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('form input[type="password"]');
+
+        $this->client->request('GET', '/pass_reset/i'.$ownerId.'/'.md5('password-reset-token'));
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('form input[type="password"]');
 
         $this->client->request('GET', '/download/letter:'.$this->letterId);
         self::assertResponseStatusCodeSame(404);

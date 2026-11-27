@@ -40,7 +40,7 @@ yarn-error.log
 /public/images/logo_test.png
 /public/.htaccess
 /toProdDm.sh
-
+/scan
 # Local audit artifacts
 .audit/
 docker/php/ca-certs/nazwassldvtlsg2r29ca.crt

@@ -118,10 +118,6 @@ class PassResetController extends AbstractController
                                    UserRepository $userRepository, TranslatorInterface $translator,
                                    MailerInterface $mailer): Response
     {
-        $rtp = $request->get('rtp');
-        if ('new' == $rtp) $thisIsPasswordSettingForTheNewAccount = true;
-        else $thisIsPasswordSettingForTheNewAccount = false;
-
         $user = $userRepository->findOneById($id);
         /**
          * @var User $user

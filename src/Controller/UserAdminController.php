@@ -107,7 +107,7 @@ class UserAdminController extends AbstractController
 
         $pagination = $paginator->paginate(
             $query,
-            $request->query->getInt('page', 1),
+            $request->query->filter('page', 1, FILTER_VALIDATE_INT, FILTER_NULL_ON_FAILURE) ?? 0,
             $_ENV['PAGINATION_MAX_NUMBER_OF_ITEM_PER_PAGE']
         );
 
