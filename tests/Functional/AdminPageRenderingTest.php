@@ -133,6 +133,16 @@ class AdminPageRenderingTest extends WebTestCase
         self::assertSelectorNotExists('h1');
     }
 
+    public function testOrganizationAuditHistoryLoadsItsStylesheet(): void
+    {
+        $this->client->request('GET', '/audit/App-Entity-Organization/'.$this->organizationId);
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('head link[rel="stylesheet"][href$="/bundles/dhauditor/app.css"]');
+        self::assertSelectorExists('nav[aria-label="Breadcrumb"]');
+        self::assertSelectorExists('.auditor-audit-history-entry time svg.h-4.w-4');
+    }
+
     public function testLetterPaginationPreservesInvalidPageResponses(): void
     {
         $path = '/kadmin/letter/';
