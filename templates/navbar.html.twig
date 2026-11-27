@@ -1,7 +1,7 @@
 <nav class="navbar navbar-expand-lg site-nav" data-bs-theme="light">
     <a class="navbar-brand" href="{{ path('home') }}">
         {% if not logo_image_file or logo_image_file == '/images/logo_dev.png' %}
-            <img src="{{ asset('images/logo_dev.png') }}" width="40" height="40" alt="">
+            <img class="site-brand-mark" src="{{ asset('images/logo_dev.png') }}" width="40" height="40" alt="">
             <span>{{ application_name }}</span>
         {% else %}
             <img src="{{ logo_image_file }}" alt="{{ application_name }}" {% if logo_image_width %}width="{{ logo_image_width }}" {% endif %} {% if logo_image_height %}height="{{ logo_image_height }}" {% endif%} />
