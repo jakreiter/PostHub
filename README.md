@@ -89,6 +89,24 @@ Ports depend on the values in `.env.local` (defaults shown below):
 
 ---
 
+## Running Tests in Docker
+
+```bash
+# Start the PHP and MariaDB services
+docker compose --env-file .env.local up -d php mariadb
+
+# Create the isolated test database (once)
+docker compose --env-file .env.local exec mariadb mariadb -uroot -p -e "CREATE DATABASE IF NOT EXISTS posthub_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; GRANT ALL PRIVILEGES ON posthub_test.* TO 'posthub'@'%';"
+
+# Run the complete test suite
+docker compose --env-file .env.local exec php php bin/phpunit
+
+# Run one test file
+docker compose --env-file .env.local exec php php bin/phpunit tests/Functional/AdminPageRenderingTest.php
+```
+
+Tests use the separate `posthub_test` database and recreate its schema. If the test database credentials differ from the defaults, set `DATABASE_URL` in `.env.test.local`.
+
 ## Useful Commands
 
 ```bash
