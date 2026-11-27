@@ -240,10 +240,16 @@ class LetterAdminController extends AbstractController
             $this->em->flush();
 
             $dummyFormNumber = 'L' . $letter->getId();
+            if ($request->query->getBoolean('multi')) {
+                return $this->render('letter/_multi_saved.html.twig', ['letter' => $letter]);
+            }
             return $this->render('letter/saved.html.twig', [
                 'letter' => $letter,
                 'dummyFormNumber' => $dummyFormNumber
             ]);
+        }
+        if ($request->query->getBoolean('multi') && $form->isSubmitted()) {
+            return $this->render('letter/_multi_form.html.twig', ['form' => $form->createView()], new Response('', 422));
         }
         if ($rich) {
             return $this->render('letter/new_rich.html.twig', [

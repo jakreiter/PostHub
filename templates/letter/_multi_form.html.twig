@@ -1,0 +1,11 @@
+{{ form_start(form, {'action': path('letter_new', {'multi': 1}), 'attr': {'novalidate': 'novalidate'}}) }}
+<fieldset class="multi-grid {% if not use_barcodes %}without-barcode{% endif %}">
+    <div>{{ form_label(form.title) }}{{ form_widget(form.title) }}{{ form_errors(form.title) }}</div>
+    <div>{{ form_label(form.organization) }}{{ form_widget(form.organization) }}{{ form_errors(form.organization) }}</div>
+    <div>{{ form_label(form.status) }}{{ form_widget(form.status) }}{{ form_errors(form.status) }}</div>
+    <div>{{ form_label(form.file) }}{{ form_widget(form.file) }}{{ form_errors(form.file) }}</div>
+    {% if use_barcodes %}<div>{{ form_label(form.barcodeNumber) }}{{ form_widget(form.barcodeNumber) }}{{ form_errors(form.barcodeNumber) }}</div>{% endif %}
+    <button class="btn btn-primary btn-sm" type="submit">{{ 'Save'|trans }}</button>
+</fieldset>
+<div class="multi-message" role="status"></div>
+{{ form_end(form) }}

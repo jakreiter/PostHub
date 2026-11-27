@@ -1,32 +1,19 @@
 {% extends 'base.html.twig' %}
-
-{% block title %}{{ "Adding information about multiple letters"|trans }}{% endblock %}
-
+{% block title %}{{ 'Adding information about multiple letters'|trans }}{% endblock %}
 {% block body %}
-    <h1>{{ "Adding information about multiple letters"|trans }}</h1>
-
-    <div id="forforms" data-controller="forforms" data-form-number="0"></div>
-
-    <div id="template_form">
-        {% set form=form0 %}
-        {{ include('letter/_form.html.twig') }}
-    </div>
-
-    <br>
-
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-md-3">
-                <button class="oneMoreForm btn btn-primary btn-block">{{ "One more form"|trans }}</button>
-            </div>
-            <div class="col-md-3">
-                <button class="fiveMoreForms btn btn-primary btn-block">{{ "5 more forms"|trans }}</button>
-            </div>
-            <div class="col-md-3"></div>
-            <div class="col-md-3">
-                <button class="submitAllForms btn btn-success btn-block">{{ "Submit all"|trans }}</button>
-            </div>
+<div class="multi-letters" data-controller="multi-letters" data-login="{{ 'Log in'|trans }}" data-error="{{ 'Submit failed.'|trans }}" data-session="{{ 'Session expired. Please log in again.'|trans }}">
+    <div class="multi-toolbar">
+        <h1>{{ 'Adding information about multiple letters'|trans }}</h1>
+        <div class="multi-actions">
+            <button type="button" class="btn btn-light" data-action="multi-letters#addOne">+1</button>
+            <button type="button" class="btn btn-light" data-action="multi-letters#addFive">+5</button>
+            <button type="button" class="btn btn-primary" data-action="multi-letters#submitAll">{{ 'Submit all'|trans }}</button>
         </div>
     </div>
-
+    <div class="multi-head multi-grid {% if not use_barcodes %}without-barcode{% endif %}" aria-hidden="true">
+        <span>{{ form_label(form0.title) }}</span><span>{{ form_label(form0.organization) }}</span><span>{{ form_label(form0.status) }}</span><span>{{ form_label(form0.file) }}</span>{% if use_barcodes %}<span>{{ form_label(form0.barcodeNumber) }}</span>{% endif %}<span></span>
+    </div>
+    <div data-multi-letters-target="rows"></div>
+    <template data-multi-letters-target="template">{% set form = form0 %}{% include 'letter/_multi_form.html.twig' %}</template>
+</div>
 {% endblock %}
