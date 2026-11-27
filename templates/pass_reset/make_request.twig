@@ -3,8 +3,17 @@
 {% block title %}Reset password{% endblock %}
 
 {% block body %}
-    <h1>{{ "PasswordResetRequestTitle"|trans }}</h1>
-    <div class="form-panel account-panel">
-        {{ include('pass_reset/_form_email.html.twig', {'button_label': 'RequestPasswordResetSubmitButtonTitle'|trans}) }}
-    </div>
+    <section class="signin" aria-labelledby="reset-title">
+        <div class="signin-cover">
+            <h2>{{ 'Correspondence register'|trans }}</h2>
+            <img src="{{ asset('images/password-reset.png') }}" alt="" class="signin-art">
+        </div>
+        <div class="signin-panel">
+            <div class="signin-form">
+                <h1 id="reset-title">{{ "PasswordResetRequestTitle"|trans }}</h1>
+                {{ include('pass_reset/_form_email.html.twig', {'button_label': 'RequestPasswordResetSubmitButtonTitle'|trans}) }}
+                <a href="{{ path('login') }}">{{ "PleaseSignInPrompt"|trans }}</a>
+            </div>
+        </div>
+    </section>
 {% endblock %}

@@ -1,25 +1,93 @@
 @media screen {
   body { background: #f7f7f2; }
   .site-nav {
-    padding: .85rem clamp(1rem, 3.5vw, 4rem);
-    border-bottom: 1px solid #d5ded5;
-    background: #fff;
-    gap: 1rem;
+    position: relative;
+    z-index: 1030;
+    isolation: isolate;
+    padding: .8rem clamp(1rem, 3.5vw, 4rem);
+    border: 0;
+    background:
+      radial-gradient(ellipse at 18% 0%, #ffffff0c 0, transparent 42%),
+      radial-gradient(ellipse at 82% 100%, #00000018 0, transparent 48%),
+      repeating-linear-gradient(112deg, #ffffff03 0, #ffffff03 1px, transparent 1px, transparent 4px),
+      linear-gradient(110deg, #0c3025 0%, #164635 48%, #0d3327 100%);
+    box-shadow: 0 .7rem 1.8rem #102b211c;
+    gap: 1.25rem;
+
+    &::after {
+      position: absolute;
+      z-index: -1;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #a77a35 0%, #e7ce8d 28%, #f0dfa9 50%, #d5b46c 72%, #a77a35 100%);
+      content: "";
+    }
 
     .navbar-brand {
       display: inline-flex;
       align-items: center;
-      gap: .65rem;
-      margin-right: .75rem;
+      gap: .75rem;
+      margin-right: 1rem;
       font-weight: 750;
-      letter-spacing: -.045em;
-      color: #183e31;
+      letter-spacing: -.04em;
+      color: #f7f1df;
+      transition: color .18s ease;
+      &:hover { color: #ead49b; }
     }
-    .navbar-brand img { object-fit: contain; max-width: min(60vw, 18rem); max-height: 3rem; }
-    .nav-link { font-weight: 550; color: #375046; border-radius: .45rem; }
-    .nav-link:hover, .nav-link.show { background: #edf3ec; color: #174b39; }
-    .dropdown-menu { padding: .4rem; box-shadow: 0 .7rem 2rem #12342216; }
-    .dropdown-item { border-radius: .3rem; padding-block: .55rem; }
+    .navbar-brand img {
+      object-fit: contain;
+      max-width: min(60vw, 18rem);
+      max-height: 2.8rem;
+      border-radius: .55rem;
+      box-shadow: 0 0 0 1px #c7a45d88, 0 0 0 4px #f1dfad0b;
+    }
+    .navbar-nav { gap: .2rem; }
+    .nav-link {
+      padding: .55rem .8rem;
+      font-size: .94rem;
+      font-weight: 600;
+      color: #f0eddf;
+      border-radius: .55rem;
+      transition: background-color .18s ease, color .18s ease;
+    }
+    .nav-link:hover, .nav-link.show { background: #ffffff0d; color: #efd99f; }
+    #navbarDropdown {
+      background: #ffffff0a;
+      color: #f3e7c4;
+      box-shadow: inset 0 0 0 1px #d6b66c66;
+    }
+    #navbarDropdown:hover, #navbarDropdown.show { background: #ffffff16; color: #f4dfa5; }
+    .dropdown-menu {
+      margin-top: .45rem;
+      padding: .45rem;
+      border-color: #d8c99f;
+      border-radius: .7rem;
+      box-shadow: 0 .8rem 2rem #071c1580;
+    }
+    .dropdown-item { border-radius: .4rem; padding: .58rem .75rem; color: #244436; }
+    .dropdown-item:hover, .dropdown-item:focus { background: #f4f0e4; color: #174b39; }
+    .dropdown-divider { border-color: #e4ddca; }
+    .navbar-toggler { border-color: #d6b66c88; border-radius: .55rem; padding: .45rem .6rem; }
+    .navbar-toggler-icon { filter: brightness(0) saturate(100%) invert(91%) sepia(22%) saturate(555%) hue-rotate(354deg) brightness(95%); }
+    .navbar-toggler:focus { box-shadow: 0 0 0 .2rem #d6b66c44; }
+    .navbar-nav .btn-success {
+      --bs-btn-color: #17392b;
+      --bs-btn-bg: #e6cf91;
+      --bs-btn-border-color: #d4b96e;
+      --bs-btn-hover-color: #102e22;
+      --bs-btn-hover-bg: #f0dda8;
+      --bs-btn-hover-border-color: #e6cf91;
+      --bs-btn-active-bg: #d4b96e;
+      font-weight: 700;
+    }
+
+    @media (max-width: 991.98px) {
+      .navbar-collapse { padding-top: .75rem; }
+      .navbar-nav { gap: .15rem; }
+      #navbarDropdown { display: inline-flex; align-items: center; gap: .35rem; }
+    }
   }
 
   .main_content {
@@ -54,6 +122,12 @@
     background-color: #e8eee7;
     color: #314f40;
     font-size: .875rem;
+  }
+  .table .badge.bg-info {
+    background-color: #e5efe8 !important;
+    color: #245b45 !important;
+    border: 1px solid #c9ddcf;
+    font-weight: 600;
   }
   .table > :not(caption) > * > * { padding: .65rem .8rem; }
   .table th a { text-underline-offset: .2em; }
@@ -112,6 +186,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: flex-end;
     gap: .65rem;
     border-top: 1px solid #e0e6df;
     padding-top: 1rem;
