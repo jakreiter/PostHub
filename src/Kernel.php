@@ -11,6 +11,15 @@ class Kernel extends BaseKernel
 {
     use MicroKernelTrait;
 
+    public function getCacheDir(): string
+    {
+        if ('test' === $this->environment) {
+            return sys_get_temp_dir().'/posthub-cache/test';
+        }
+
+        return parent::getCacheDir();
+    }
+
     protected function configureContainer(ContainerConfigurator $container): void
     {
         $container->import('../config/{packages}/*.yaml');

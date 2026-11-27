@@ -12,9 +12,7 @@ use DH\Auditor\Provider\Doctrine\Auditing\Annotation as Audit;
 use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
-#[ORM\Table(indexes: [
-    new ORM\Index(name: 'created_index', columns: ['created'])
-])]
+#[ORM\Index(name: 'created_index', columns: ['created'])]
 #[ORM\Entity(repositoryClass: 'App\Repository\UserRepository')]
 #[UniqueEntity('email')]
 #[Audit\Auditable]

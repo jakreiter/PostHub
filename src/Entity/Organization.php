@@ -10,9 +10,7 @@ use Gedmo\Mapping\Annotation as Gedmo;
 use DH\Auditor\Provider\Doctrine\Auditing\Annotation as Audit;
 
 #[ORM\Entity(repositoryClass: OrganizationRepository::class)]
-#[ORM\Table(indexes: [
-    new ORM\Index(name: 'created_index', columns: ['created'])
-])]
+#[ORM\Index(name: 'created_index', columns: ['created'])]
 #[Audit\Auditable]
 #[Audit\Security(view: ['ROLE_ADMIN'])]
 class Organization
