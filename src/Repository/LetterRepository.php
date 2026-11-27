@@ -2,6 +2,7 @@
 
 namespace App\Repository;
 
+use SortDirection;
 use App\Entity\Letter;
 use App\Entity\Organization;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
@@ -42,7 +43,7 @@ class LetterRepository extends ServiceEntityRepository
             ->andWhere('letter.notificationSent = false')
             ->andWhere('letter.organization = :organization')
             ->setParameter('organization', $organization)
-            ->addOrderBy('letter.lastAttemptToSendNotification', 'ASC');
+            ->addOrderBy('letter.lastAttemptToSendNotification', SortDirection::Ascending);
         return $queryBuilder->getQuery()->getResult()
         ;
     }

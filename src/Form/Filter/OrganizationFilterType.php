@@ -2,6 +2,7 @@
 
 namespace App\Form\Filter;
 
+use SortDirection;
 use App\Entity\Location;
 use App\Entity\ScanPlan;
 use App\Repository\LocationRepository;
@@ -22,7 +23,7 @@ class OrganizationFilterType extends AbstractType
                 'class' => Location::class,
                 'query_builder' => function (LocationRepository $er) {
                     return $er->createQueryBuilder('o')
-                        ->orderBy('o.name', 'ASC')
+                        ->orderBy('o.name', SortDirection::Ascending)
                         ;
                 },
                 'choice_label' => function (Location $location) {
@@ -40,7 +41,7 @@ class OrganizationFilterType extends AbstractType
                 'class' => ScanPlan::class,
                 'query_builder' => function (ScanPlanRepository $er) {
                     return $er->createQueryBuilder('o')
-                        ->orderBy('o.name', 'ASC')
+                        ->orderBy('o.name', SortDirection::Ascending)
                         ;
                 },
                 'choice_label' => function (ScanPlan $scanPlan) {

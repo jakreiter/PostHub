@@ -2,6 +2,7 @@
 
 namespace App\Form;
 
+use SortDirection;
 use App\Entity\Letter;
 use App\Entity\Organization;
 use App\Entity\LetterStatus;
@@ -32,7 +33,7 @@ class LetterType extends AbstractType
                 'class' => Organization::class,
                 'query_builder' => function (OrganizationRepository $er) {
                     return $er->createQueryBuilder('o')
-                        ->orderBy('o.name', 'ASC')
+                        ->orderBy('o.name', SortDirection::Ascending)
                         ->setMaxResults(5);
                 },
                 'choice_label' => function (Organization $organization) {
@@ -50,7 +51,7 @@ class LetterType extends AbstractType
                 'class' => LetterStatus::class,
                 'query_builder' => function (LetterStatusRepository $er) {
                     return $er->createQueryBuilder('o')
-                        ->orderBy('o.id', 'ASC');
+                        ->orderBy('o.id', SortDirection::Ascending);
                 },
                 'multiple' => false,
                 'expanded' => false,

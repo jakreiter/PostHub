@@ -2,6 +2,7 @@
 
 namespace App\Form\Filter;
 
+use SortDirection;
 use App\Entity\Organization;
 use App\Entity\LetterStatus;
 use App\Repository\OrganizationRepository;
@@ -23,7 +24,7 @@ class LetterHandoverFilterType extends AbstractType
                 'class' => Organization::class,
                 'query_builder' => function (OrganizationRepository $er) {
                     return $er->createQueryBuilder('o')
-                        ->orderBy('o.name', 'ASC')
+                        ->orderBy('o.name', SortDirection::Ascending)
                         ->setMaxResults(5);
                 },
                 'choice_label' => function (Organization $organization) {
@@ -42,7 +43,7 @@ class LetterHandoverFilterType extends AbstractType
                 'label' => 'Statuses',
                 'query_builder' => function (LetterStatusRepository $er) {
                     return $er->createQueryBuilder('o')
-                        ->orderBy('o.name', 'ASC');
+                        ->orderBy('o.name', SortDirection::Ascending);
                 },
                 'choice_label' => function (LetterStatus $letterStatus) {
                     return $letterStatus->getName();

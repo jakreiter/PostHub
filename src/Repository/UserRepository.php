@@ -2,6 +2,7 @@
 
 namespace App\Repository;
 
+use SortDirection;
 use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
@@ -25,7 +26,7 @@ class UserRepository extends ServiceEntityRepository
         $results1 = $this->createQueryBuilder('o')
             ->andWhere('o.email LIKE :fragment OR o.lastName LIKE :fragment')
             ->setParameter('fragment', $fragment.'%')
-            ->orderBy('o.email', 'ASC')
+            ->orderBy('o.email', SortDirection::Ascending)
             ->setMaxResults(5)
             ->getQuery()
             ->getResult()
@@ -33,7 +34,7 @@ class UserRepository extends ServiceEntityRepository
         $results2 = $this->createQueryBuilder('o')
             ->andWhere('o.firstName LIKE :fragment OR o.email LIKE :fragment OR o.lastName LIKE :fragment')
             ->setParameter('fragment', '%'.$fragment.'%')
-            ->orderBy('o.email', 'ASC')
+            ->orderBy('o.email', SortDirection::Ascending)
             ->setMaxResults(10)
             ->getQuery()
             ->getResult()
@@ -60,7 +61,7 @@ class UserRepository extends ServiceEntityRepository
         return $this->createQueryBuilder('u')
             ->andWhere('u.exampleField = :val')
             ->setParameter('val', $value)
-            ->orderBy('u.id', 'ASC')
+            ->orderBy('u.id', SortDirection::Ascending)
             ->setMaxResults(10)
             ->getQuery()
             ->getResult()

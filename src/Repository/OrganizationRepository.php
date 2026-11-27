@@ -2,6 +2,7 @@
 
 namespace App\Repository;
 
+use SortDirection;
 use App\Entity\Organization;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
@@ -25,7 +26,7 @@ class OrganizationRepository extends ServiceEntityRepository
         $results1 = $this->createQueryBuilder('o')
             ->andWhere('o.name LIKE :val')
             ->setParameter('val', $fragment.'%')
-            ->orderBy('o.name', 'ASC')
+            ->orderBy('o.name', SortDirection::Ascending)
             ->setMaxResults(5)
             ->getQuery()
             ->getResult()
@@ -33,7 +34,7 @@ class OrganizationRepository extends ServiceEntityRepository
         $results2 = $this->createQueryBuilder('o')
             ->andWhere('o.name LIKE :val')
             ->setParameter('val', '%'.$fragment.'%')
-            ->orderBy('o.name', 'ASC')
+            ->orderBy('o.name', SortDirection::Ascending)
             ->setMaxResults(10)
             ->getQuery()
             ->getResult()

@@ -2,6 +2,7 @@
 
 namespace App\Form;
 
+use SortDirection;
 use App\Entity\Organization;
 use App\Repository\OrganizationRepository;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
@@ -30,7 +31,7 @@ class Import1Type extends AbstractType
                 'class' => Organization::class,
                 'query_builder' => function (OrganizationRepository $er) {
                     return $er->createQueryBuilder('o')
-                        ->orderBy('o.name', 'ASC')
+                        ->orderBy('o.name', SortDirection::Ascending)
                         ->setMaxResults(5);
                 },
                 'choice_label' => function (Organization $organization) {

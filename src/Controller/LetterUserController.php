@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use SortDirection;
 use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Component\Routing\Attribute\Route;
@@ -37,7 +38,7 @@ class LetterUserController extends AbstractController
             ])
             ->from('App\Entity\Letter', 'Letter')
             ->leftJoin('Letter.status', 'LetterStatus')
-            ->addOrderBy('Letter.created', 'DESC');;
+            ->addOrderBy('Letter.created', SortDirection::Descending);;
         $filterBuilder->andWhere('Letter.organization = :organization')->setParameter('organization', $organization);
 
         if ($request->query->has($filterForm->getName())) {

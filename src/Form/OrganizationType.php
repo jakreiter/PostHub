@@ -2,6 +2,7 @@
 
 namespace App\Form;
 
+use SortDirection;
 use App\Entity\Organization;
 use App\Entity\User;
 use App\Entity\ScanPlan;
@@ -35,7 +36,7 @@ class OrganizationType extends AbstractType
                 'class' => User::class,
                 'query_builder' => function (UserRepository $er) {
                     return $er->createQueryBuilder('u')
-                        ->orderBy('u.email', 'ASC')
+                        ->orderBy('u.email', SortDirection::Ascending)
                         ->setMaxResults(5);
                 },
                 'choice_label' => function (User $user) {

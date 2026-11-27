@@ -2,6 +2,7 @@
 
 namespace App\Form\Filter;
 
+use SortDirection;
 use App\Entity\LetterStatus;
 use App\Repository\LetterStatusRepository;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
@@ -20,7 +21,7 @@ class LetterUserFilterType extends AbstractType
                 'class' => LetterStatus::class,
                 'query_builder' => function (LetterStatusRepository $er) {
                     return $er->createQueryBuilder('o')
-                        ->orderBy('o.name', 'ASC');
+                        ->orderBy('o.name', SortDirection::Ascending);
                 },
                 'choice_label' => function (LetterStatus $letterStatus) {
                     return $letterStatus->getName();
