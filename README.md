@@ -98,11 +98,14 @@ docker compose --env-file .env.local up -d php mariadb
 # Create the isolated test database (once)
 docker compose --env-file .env.local exec mariadb mariadb -uroot -p -e "CREATE DATABASE IF NOT EXISTS posthub_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; GRANT ALL PRIVILEGES ON posthub_test.* TO 'posthub'@'%';"
 
-# Run the complete test suite
-docker compose --env-file .env.local exec php php bin/phpunit
+# Remove stale cache files that may have been created by PHP-FPM as another user.
+rm -rf var/cache/test .phpunit.result.cache
+
+# Run the complete test suite as the host user (avoids root-owned cache files)
+./docker_php.sh php bin/phpunit --do-not-cache-result
 
 # Run one test file
-docker compose --env-file .env.local exec php php bin/phpunit tests/Functional/AdminPageRenderingTest.php
+./docker_php.sh php bin/phpunit --do-not-cache-result tests/Functional/AdminPageRenderingTest.php
 ```
 
 Tests use the separate `posthub_test` database and recreate its schema. If the test database credentials differ from the defaults, set `DATABASE_URL` in `.env.test.local`.
