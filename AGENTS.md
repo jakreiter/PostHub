@@ -6,7 +6,7 @@ Correspondence registration system. See [README.md](README.md) for quick-start a
 
 | Layer            | Technology                                      |
 |------------------|-------------------------------------------------|
-| Backend          | PHP 8.3, Symfony 6.4                            |
+| Backend          | PHP 8.3, Symfony 7.4                            |
 | Database         | MariaDB 10.11, Doctrine ORM + Migrations        |
 | Frontend         | Webpack Encore, Bootstrap 5, jQuery, Stimulus   |
 | Web server       | Nginx (Alpine)                                  |
