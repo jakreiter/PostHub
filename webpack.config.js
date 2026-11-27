@@ -42,9 +42,8 @@ Encore
     .cleanupOutputBeforeBuild()
     .enableBuildNotifications()
     .enableSourceMaps(!Encore.isProduction())
-    // enables hashed filenames (e.g. app.abc123.css)
-    //.enableVersioning(Encore.isProduction())
-    .enableVersioning()
+    // enables hashed filenames (e.g. app.abc123.css) for builds served from disk
+    .enableVersioning(!Encore.isDevServer())
 
 
     // enables @babel/preset-env polyfills
