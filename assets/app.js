@@ -32,6 +32,12 @@ global.posthubFormNumber = posthubFormNumber;
 
 import rebind from './js/rebind';
 
+$(document).on('submit', 'form.deleteForm', function (event) {
+    if (!window.confirm('Are you sure you want to delete this item?')) {
+        event.preventDefault();
+    }
+});
+
 $(document).ready(function () {
     rebind();
 });

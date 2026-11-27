@@ -86,13 +86,6 @@ export default function rebind() {
         theme: "bootstrap"
     });
 
-    $('form.deleteForm').off();
-    $("form.deleteForm").submit(function (event) {
-        var confirmed = confirm('Are you sure you want to delete this item?');
-        if (!confirmed) event.preventDefault();
-        return confirmed;
-    });
-
     $('.oneMoreForm').off().on("click", function (event, errorMessage) {
         addLetterforms(1);
     });
