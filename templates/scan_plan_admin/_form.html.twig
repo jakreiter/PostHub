@@ -1,9 +1,6 @@
-{{ form_start(form) }}
+{{ form_start(form, {'attr': {'class': 'form-panel editor-panel'}}) }}
     {{ form_widget(form) }}
-<div class="row">
-    <div class="col-md-9"></div>
-    <div class="col-md-3">
-        <button class="btn btn-success btn-block">{{ button_label|default('Save') }}</button>
+    <div class="form-actions">
+        <button class="btn btn-primary" type="submit">{{ button_label|default('Save'|trans) }}</button>
     </div>
-</div>
 {{ form_end(form) }}

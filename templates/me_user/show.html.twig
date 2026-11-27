@@ -3,6 +3,7 @@
 {% block title %}User{% endblock %}
 
 {% block body %}
+    {% import 'components/table_actions.html.twig' as actions %}
     <h1>User</h1>
     <div class="bg-page">
         <table class="table">
@@ -10,7 +11,7 @@
             <tr>
                 <th>Email</th>
                 <td>{{ user.email }}
-                    <a href="{{ path('self_user_change_email_init') }}" class="btn btn-primary">{{ "Change"|trans }}</a>
+                    {{ actions.link(path('self_user_change_email_init'), 'Change', 'pen', user.email) }}
                 </td>
             </tr>
             <tr>

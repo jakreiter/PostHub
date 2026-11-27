@@ -1,80 +1,21 @@
-@import 'colors';
+$primary: #185744;
+$body-color: #203a32;
+$border-color: #d6dfd8;
+$font-family-sans-serif: "Inter", system-ui, sans-serif;
+$border-radius: .5rem;
+$input-focus-border-color: #41856a;
 @import '~bootstrap/scss/bootstrap';
 @import "~select2/src/scss/core";
 @import "~select2/src/scss/theme/classic/layout";
 @import '~select2-bootstrap-5-theme/dist/select2-bootstrap-5-theme.css';
 @import '~tablesorter/dist/css/theme.bootstrap_4.min.css';
 
-$brand-primary: $nies_blue;
+
 
 // BS4 backward-compat: btn-block was removed in BS5
 .btn-block {
   display: block;
   width: 100%;
-}
-
-html, body {
-  min-height: 100vh;
-}
-
-body {
-
-}
-
-.main_content {
-  padding: 0.5em;
-  overflow: hidden;
-}
-
-.formSigninContainer {
-  display: flex;
-  justify-content: center;
-  min-height: 90vh;
-}
-
-.formSigninInContainer {
-  background-color: $loginFormBackgroundColor;
-  flex-grow: 0.06;
-  align-self: center;
-  padding: 1em;
-  border-radius: 0em;
-  border: 1px solid $loginFormBorderColor;
-  box-shadow: 5px 10px 8px rgba(0, 0, 0, 0.8);
-
-  .dvhdr {
-    font-size: 28px;
-    text-align: center;
-    color: #efe;
-    text-shadow: 1px 1px 2px #000, 0 0 25px #000, 0 0 5px #000;
-    padding-bottom: 0.25em;
-  }
-}
-
-.form-signin-heading {
-  color: rgba(33, 37, 41, 0.5);
-}
-
-.top_row {
-  background-color: #aaa;
-}
-
-.session_info {
-  text-align: right;
-}
-
-.logeduser {
-  font-weight: bold;
-  text-shadow: 2px 2px 1px #ff8;
-}
-
-.navbar-nav {
-  padding-right: 5em;
-}
-
-.navbar-light .navbar-nav .nav-link:hover, .navbar-light .navbar-nav .nav-link:focus {
-  color: rgba(0, 0, 0, 0.7);
-  background: rgba(255, 106, 0, 0.5);
-  border-radius: 0.5em;
 }
 
 .nobr {
@@ -348,22 +289,19 @@ div.statusDiv {
   vertical-align: center;
 }
 
-.loginError  {
-  background: red;
-  color: white;
-}
+
 .multi-letters {
-  --line: #dce4ed;
-  color: #24354b;
-  .multi-toolbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .65rem .8rem; background: #f4f8fc; border: 1px solid var(--line); border-radius: .65rem .65rem 0 0; }
+  --line: #d6dfd8;
+  color: #203a32;
+  .multi-toolbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .65rem .8rem; background: #f2f6f2; border: 1px solid var(--line); border-radius: .65rem .65rem 0 0; }
   h1 { font-size: 1.25rem; font-weight: 700; margin: 0; }
   .multi-actions { display: flex; gap: .4rem; white-space: nowrap; }
   .multi-grid { display: grid; grid-template-columns: minmax(120px, 2fr) minmax(150px, 2fr) minmax(100px, 1fr) minmax(155px, 1.5fr) minmax(100px, 1fr) auto; gap: .45rem; align-items: start; }
   .multi-grid.without-barcode { grid-template-columns: minmax(120px, 2fr) minmax(150px, 2fr) minmax(100px, 1fr) minmax(155px, 1.5fr) auto; }
-  .multi-head { position: sticky; top: 62px; z-index: 4; background: #eaf1f8; padding: .35rem .8rem; color: #53677f; font-size: .75rem; font-weight: 700; }
+  .multi-head { position: sticky; top: 62px; z-index: 4; background: #e4ede6; padding: .35rem .8rem; color: #445e52; font-size: .75rem; font-weight: 700; }
   .multi-head label { margin: 0; }
   .multi-row { border: 1px solid var(--line); border-top: 0; padding: .3rem .8rem; background: white; }
-  .multi-row:focus-within { background: #f0f7ff; box-shadow: inset 3px 0 #048cfe; }
+  .multi-row:focus-within { background: #f1f8f1; box-shadow: inset 3px 0 #378364; }
   fieldset, fieldset > div { min-width: 0; }
   fieldset label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
   .form-control, .form-select, .select2-selection { min-height: 32px; font-size: .875rem; }
@@ -373,7 +311,7 @@ div.statusDiv {
   .multi-saved { display: flex; gap: 1rem; align-items: center; min-height: 32px; overflow: hidden; font-size: .875rem; }
   .multi-saved strong { color: #198754; white-space: nowrap; }
   .multi-saved span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  @media (max-width: 767px) {
+  @media (max-width: 991px) {
     .multi-toolbar { position: static; flex-wrap: wrap; }
     .multi-head { display: none; }
     .multi-grid, .multi-grid.without-barcode { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -381,3 +319,5 @@ div.statusDiv {
     .multi-saved { flex-wrap: wrap; }
   }
 }
+
+@import 'workspace';

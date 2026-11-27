@@ -3,18 +3,20 @@
 {% block title %}ScanPlan index{% endblock %}
 
 {% block body %}
+    {% import 'components/table_actions.html.twig' as actions %}
     <h1>{{ "ScanPlans"|trans }}</h1>
 
     <p><a href="{{ path('scan_plan_admin_new') }}" class="btn btn-success">{{ "Create new"|trans }}</a>
     </p>
 
+    <div class="table-responsive">
     <table class="table table-bordered">
         <thead class="table-light">
             <tr>
                 <th>Id</th>
                 <th>Name</th>
                 <th>Scan</th>
-                <th>actions</th>
+                <th scope="col" class="text-center">{{ "Actions"|trans }}</th>
             </tr>
         </thead>
         <tbody>
@@ -23,9 +25,11 @@
                 <td>{{ scan_plan.id }}</td>
                 <td>{{ scan_plan.name }}</td>
                 <td>{{ scan_plan.scan ? 'Yes' : 'No' }}</td>
-                <td>
-                    <a href="{{ path('scan_plan_admin_show', {'id': scan_plan.id}) }}" class="btn btn-sm btn-primary">show</a>
-                    <a href="{{ path('scan_plan_admin_edit', {'id': scan_plan.id}) }}" class="btn btn-sm btn-primary">edit</a>
+                <td class="px-1 text-center">
+                    <div class="btn-group btn-group-sm" role="group" aria-label="{{ 'Actions'|trans }} · {{ scan_plan.name }}">
+                        {{ actions.link(path('scan_plan_admin_show', {'id': scan_plan.id}), 'btnShow', 'eye', scan_plan.name) }}
+                        {{ actions.link(path('scan_plan_admin_edit', {'id': scan_plan.id}), 'btnEdit', 'pen', scan_plan.name) }}
+                    </div>
                 </td>
             </tr>
         {% else %}
@@ -35,5 +39,6 @@
         {% endfor %}
         </tbody>
     </table>
+    </div>
 
 {% endblock %}

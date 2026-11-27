@@ -37,7 +37,6 @@ yarn-error.log
 /toCyberProd.sh
 /toTestDm.sh
 /public/images/logo.png
-/public/images/logo_dev.png
 /public/images/logo_test.png
 /public/.htaccess
 /toProdDm.sh

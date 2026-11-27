@@ -6,26 +6,25 @@
             'attr': {'novalidate': 'novalidate'}
         }) }}
     <fieldset>
-        <div class="row letter_row">
-            <div class="col-md-2">
+        <div class="letter_row letter-fields">
+            <div>
                 {{ form_row(form.title) }}
             </div>
-            <div class="col-md-2">
+            <div>
                 {{ form_row(form.organization) }}
             </div>
-            <div class="col-md-2">
+            <div>
                 {{ form_row(form.status) }}
             </div>
-            <div class="{% if use_barcodes %}col-md-2{% else %}col-md-4{% endif %}">
+            <div>
                 {{ form_row(form.file) }}
             </div>
             {% if use_barcodes %}
-            <div class="col-md-2">
+            <div>
                 {{ form_row(form.barcodeNumber) }}
             </div>
             {% endif %}
-            <div class="col-md-1">
-                <label style="min-width: 100px;"> &nbsp; </label>
+            <div class="letter-submit">
                 <div class="btnSubmitNormal">
                     <button class="btn btn-primary">{{ button_label|default('Save') }}</button>
                 </div>
@@ -43,9 +42,7 @@
                     </button>
                 </div>
             </div>
-            <div class="col-md-1 statusDiv">
-
-            </div>
+            <div class="statusDiv"></div>
         </div>
     </fieldset>
     {{ form_end(form) }}

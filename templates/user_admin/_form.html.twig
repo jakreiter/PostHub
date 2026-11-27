@@ -1,40 +1,18 @@
-{{ form_start(form) }}
-
-<div class="container-fluid">
-
-    <div class="row">
-        <div class="col-md-6">
-            {{ form_row(form.email) }}
-        </div>
-        <div class="col-md-3">
-            {{ form_row(form.firstName) }}
-        </div>
-        <div class="col-md-3">
-            {{ form_row(form.lastName) }}
-        </div>
+{{ form_start(form, {'attr': {'class': 'form-panel editor-panel'}}) }}
+    <div class="field-grid">
+        {{ form_row(form.email) }}
     </div>
-    <div class="row">
-        <div class="col-md-3">
-            {{ form_row(form.location) }}
-        </div>
-        <div class="col-md-3">
-            {{ form_row(form.roles) }}
-        </div>
-        <div class="col-md-3">
-            {{ form_row(form.enabled) }}
-        </div>
+    <div class="field-grid">
+        {{ form_row(form.firstName) }}
+        {{ form_row(form.lastName) }}
     </div>
-    <div class="row">
-        <div class="col-md-12">
-            {{ form_rest(form) }}
-        </div>
+    <div class="field-grid">
+        {{ form_row(form.location) }}
+        {{ form_row(form.roles) }}
+        {{ form_row(form.enabled) }}
     </div>
-    <div class="row">
-        <div class="col-md-9"></div>
-        <div class="col-md-3">
-            <button class="btn btn-success btn-block">{{ button_label|default('Save') }}</button>
-        </div>
+    {{ form_rest(form) }}
+    <div class="form-actions">
+        <button class="btn btn-primary" type="submit">{{ button_label|default('Save'|trans) }}</button>
     </div>
-
-</div>
 {{ form_end(form) }}

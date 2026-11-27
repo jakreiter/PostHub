@@ -3,39 +3,23 @@
 {% block title %}{{ "Letters"|trans }} - {{ application_name }}{% endblock %}
 
 {% block body %}
+    {% import 'components/table_actions.html.twig' as actions %}
     <h1>{{ organization }} <a href="{{ path('organization_user_edit', {'id': organization.id}) }}"
                               class="btn btn-sm btn-primary">{{ "btnEdit"|trans }}</a></h1>
     <h2>{{ "Letters"|trans }}</h2>
 
-    {{ form_start(form, {'action': path('letter_user_index', {'id':organization.id}), 'method': 'GET'}) }}
-
-    <div class="row">
-        <div class="col-md-2">
-            {{ form_row(form.title) }}
-        </div>
-        <div class="col-md-2">
-            {{ form_row(form.status) }}
-        </div>
+    {{ form_start(form, {'action': path('letter_user_index', {'id':organization.id}), 'method': 'GET', 'attr': {'class': 'form-panel filter-panel'}}) }}
+    <div class="field-grid filter-fields">
+        {{ form_row(form.title) }}
+        {{ form_row(form.status) }}
         {% if form.barcodeNumber is defined %}
-            <div class="col-md-2">
-                {{ form_row(form.barcodeNumber) }}
-            </div>
+            {{ form_row(form.barcodeNumber) }}
         {% endif %}
-        <div class="col-md-1">
-            <label style="min-width: 100px;"> &nbsp; </label>
-            <button class="btn btn-primary btn-block">{{ "Filter"|trans }}</button>
-
-        </div>
-        <div class="col-md-1">
-            <label style="min-width: 100px;"> &nbsp; </label>
-            <a href="{{ path('letter_admin_index') }}"
-               class="btn btn-dark">{{ "Reset filter"|trans }}</a>
-
-        </div>
     </div>
-
+    {{ include('components/filter_actions.html.twig', {reset_url: path('letter_user_index', {'id': organization.id})}, with_context = false) }}
     {{ form_end(form) }}
 
+    <div class="table-responsive">
     <table class="table table-bordered">
         <thead class="table-light">
         <tr>
@@ -62,7 +46,7 @@
             <th{% if pagination.isSorted('letter.ScanOrdered') %} class="sorted"{% endif %}>
                 {{ knp_pagination_sortable(pagination, 'Scan ordered'|trans, 'Letter.scanOrdered') }}
             </th>
-            <th>{{ "Actions"|trans }}</th>
+            <th scope="col" class="text-center">{{ "Actions"|trans }}</th>
         </tr>
         </thead>
         <tbody>
@@ -82,13 +66,13 @@
                 {% endif %}
                 <td>{{ letter.created ? letter.created|date('Y-m-d H:i') : '' }}</td>
                 <td>{{ letter.scanOrdered ? 'Yes'|trans : 'No'|trans }}</td>
-                <td>
-                    <a href="{{ path('letter_user_show', {'organization': letter.organization.id, 'letter': letter.id}) }}"
-                       class="btn btn-sm btn-success">{{ "btnShow"|trans }}</a>
-                    {% if (not letter.organization.scan) and (not letter.scanOrdered) %}
-                        <a href="{{ path('letter_user_order_scan', {'organization': letter.organization.id, 'letter': letter.id}) }}"
-                           class="btn btn-sm btn-primary">{{ "Order scan"|trans }}</a>
-                    {% endif %}
+                <td class="px-1 text-center">
+                    <div class="btn-group btn-group-sm" role="group" aria-label="{{ 'Actions'|trans }} · {{ letter.title }}">
+                        {{ actions.link(path('letter_user_show', {'organization': letter.organization.id, 'letter': letter.id}), 'btnShow', 'eye', letter.title) }}
+                        {% if (not letter.organization.scan) and (not letter.scanOrdered) %}
+                            {{ actions.link(path('letter_user_order_scan', {'organization': letter.organization.id, 'letter': letter.id}), 'Order scan', 'file-import', letter.title) }}
+                        {% endif %}
+                    </div>
                 </td>
             </tr>
         {% else %}
@@ -96,6 +80,7 @@
         {% endfor %}
         </tbody>
     </table>
+    </div>
 
     {# display navigation #}
     <div class="navigation">

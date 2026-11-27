@@ -3,6 +3,7 @@
 {% block title %}{{ "Requiring notification"|trans }}{% endblock %}
 
 {% block body %}
+    {% import 'components/table_actions.html.twig' as actions %}
     <h1>{{ "Requiring notification"|trans }}</h1>
 
 
@@ -24,7 +25,7 @@
             </th>
             <th class="text-end">{{ "Number of letters to be notified"|trans }}</th>
             <th class="text-end">{{ "Last attempt to send a notification"|trans }}</th>
-            <th></th>
+            <th scope="col" class="text-center">{{ "Actions"|trans }}</th>
         </tr>
         </thead>
         <tbody>
@@ -44,13 +45,12 @@
                     {{ requiringNotificationInfoPerOrganization[organization.id].lastAttemptToSendNotification }}
                 </td>
 
-                <td>
-                    <a href="{{ path('organization_admin_show', {'id': organization.id}) }}"
-                       class="btn btn-sm btn-primary">{{ "btnShow"|trans }}</a>
-                    <a href="{{ path('organization_admin_edit', {'id': organization.id}) }}"
-                       class="btn btn-sm btn-primary">{{ "btnEdit"|trans }}</a>
-                    <a href="{{ path('letter_admin_index', {'fi[organization]': organization.id}) }}"
-                       class="btn btn-sm btn-secondary">{{ "Letters"|trans }}</a>
+                <td class="px-1 text-center">
+                    <div class="btn-group btn-group-sm" role="group" aria-label="{{ 'Actions'|trans }} · {{ organization.name }}">
+                        {{ actions.link(path('organization_admin_show', {'id': organization.id}), 'btnShow', 'eye', organization.name) }}
+                        {{ actions.link(path('organization_admin_edit', {'id': organization.id}), 'btnEdit', 'pen', organization.name) }}
+                        {{ actions.link(path('letter_admin_index', {'fi[organization]': organization.id}), 'Letters', 'envelope', organization.name) }}
+                    </div>
                 </td>
 
             </tr>

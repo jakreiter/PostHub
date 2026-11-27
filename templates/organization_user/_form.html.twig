@@ -1,30 +1,12 @@
-{{ form_start(form) }}
-
-<div class="container-fluid">
-
-
-    <div class="row">
-        <div class="col-md-12">
-            {{ form_row(form.allowScanDownloadWithoutLogin) }}
-        </div>
+{{ form_start(form, {'attr': {'class': 'form-panel editor-panel'}}) }}
+    <div class="field-grid">
+        {{ form_row(form.allowScanDownloadWithoutLogin) }}
     </div>
-    <div class="row">
-        <div class="col-md-12">
-            {{ form_row(form.commaSeparatedEmails) }}
-        </div>
+    <div class="field-grid">
+        {{ form_row(form.commaSeparatedEmails) }}
     </div>
-    <div class="row">
-        <div class="col-md-12">
-            {{ form_rest(form) }}
-        </div>
+    {{ form_rest(form) }}
+    <div class="form-actions">
+        <button class="btn btn-primary" type="submit">{{ button_label|default('Save'|trans) }}</button>
     </div>
-    <div class="row">
-        <div class="col-md-9"></div>
-        <div class="col-md-3">
-            <button class="btn btn-success btn-block">{{ button_label|default('Save') }}</button>
-        </div>
-    </div>
-
-</div>
-
 {{ form_end(form) }}

@@ -3,10 +3,12 @@
 {% block title %}{{ "Locations"|trans }}{% endblock %}
 
 {% block body %}
+    {% import 'components/table_actions.html.twig' as actions %}
     <h1>{{ "Locations"|trans }}</h1>
 
     <p><a href="{{ path('location_admin_new') }}" class="btn btn-success">{{ "Create new"|trans }}</a>
     </p>
+    <div class="table-responsive">
     <table class="table table-bordered">
         <thead class="table-light">
             <tr>
@@ -19,7 +21,7 @@
                 <th>City</th>
                 <th>Created</th>
                 <th>Updated</th>
-                <th>actions</th>
+                <th scope="col" class="text-center">{{ "Actions"|trans }}</th>
             </tr>
         </thead>
         <tbody>
@@ -34,9 +36,11 @@
                 <td>{{ location.city }}</td>
                 <td>{{ location.created ? location.created|date('Y-m-d H:i:s') : '' }}</td>
                 <td>{{ location.updated ? location.updated|date('Y-m-d H:i:s') : '' }}</td>
-                <td>
-                    <a href="{{ path('location_admin_show', {'id': location.id}) }}" class="btn btn-sm btn-primary">{{ "btnShow"|trans }}</a>
-                    <a href="{{ path('location_admin_edit', {'id': location.id}) }}" class="btn btn-sm btn-primary">{{ "btnEdit"|trans }}</a>
+                <td class="px-1 text-center">
+                    <div class="btn-group btn-group-sm" role="group" aria-label="{{ 'Actions'|trans }} · {{ location.name }}">
+                        {{ actions.link(path('location_admin_show', {'id': location.id}), 'btnShow', 'eye', location.name) }}
+                        {{ actions.link(path('location_admin_edit', {'id': location.id}), 'btnEdit', 'pen', location.name) }}
+                    </div>
                 </td>
             </tr>
         {% else %}
@@ -46,5 +50,6 @@
         {% endfor %}
         </tbody>
     </table>
+    </div>
 
 {% endblock %}

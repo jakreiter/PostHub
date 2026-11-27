@@ -3,39 +3,23 @@
 {% block title %}{{ "Users"|trans }}{% endblock %}
 
 {% block body %}
+    {% import 'components/table_actions.html.twig' as actions %}
     <h1>{{ "Users"|trans }}</h1>
 
     <p><a href="{{ path('user_admin_new') }}" class="btn btn-success">{{ "Create new"|trans }}</a>
     </p>
 
-    {{ form_start(form, {'action': path('user_admin_index'), 'method': 'GET'}) }}
-
-    <div class="row">
-        <div class="col-md-2">
-            {{ form_row(form.email) }}
-        </div>
-        <div class="col-md-2">
-            {{ form_row(form.firstName) }}
-        </div>
-        <div class="col-md-2">
-            {{ form_row(form.lastName) }}
-        </div>
-        <div class="col-md-1">
-            <label style="min-width: 100px;"> &nbsp; </label>
-            <button class="btn btn-primary btn-block">{{ "Filter"|trans }}</button>
-
-        </div>
-        <div class="col-md-1">
-            <label style="min-width: 100px;"> &nbsp; </label>
-            <a href="{{ path('user_admin_index') }}"
-               class="btn btn-dark">{{ "Reset filter"|trans }}</a>
-
-        </div>
+    {{ form_start(form, {'action': path('user_admin_index'), 'method': 'GET', 'attr': {'class': 'form-panel filter-panel'}}) }}
+    <div class="field-grid filter-fields">
+        {{ form_row(form.email) }}
+        {{ form_row(form.firstName) }}
+        {{ form_row(form.lastName) }}
     </div>
-
+    {{ include('components/filter_actions.html.twig', {reset_url: path('user_admin_index')}, with_context = false) }}
     {{ form_end(form) }}
 
 
+    <div class="table-responsive">
     <table class="table table-bordered">
         <thead class="table-light">
         <tr>
@@ -64,7 +48,7 @@
             <th{% if pagination.isSorted('User.updated') %} class="sorted"{% endif %}>
                 {{ knp_pagination_sortable(pagination, 'Updated'|trans, 'User.updated') }}
             </th>
-            <th></th>
+            <th scope="col" class="text-center">{{ "Actions"|trans }}</th>
         </tr>
         </thead>
         <tbody>
@@ -82,15 +66,14 @@
                 </td>
                 <td>{{ user.created ? user.created|date('Y-m-d H:i:s') : '' }}</td>
                 <td>{{ user.updated ? user.updated|date('Y-m-d H:i:s') : '' }}</td>
-                <td>
-                    <a href="{{ path('user_admin_show', {'id': user.id}) }}"
-                       class="btn btn-sm btn-primary">{{ "btnShow"|trans }}</a>
-                    <a href="{{ path('user_admin_edit', {'id': user.id}) }}"
-                       class="btn btn-sm btn-primary">{{ "btnEdit"|trans }}</a>
-                    {% if is_granted('ROLE_ALLOWED_TO_SWITCH') %}
-                        <a href="{{ path('home', {'_switch_user': user.username}) }}"
-                           class="btn btn-sm btn-dark">{{ "Impersonate"|trans }}</a>
-                    {% endif %}
+                <td class="px-1 text-center">
+                    <div class="btn-group btn-group-sm" role="group" aria-label="{{ 'Actions'|trans }} · {{ user.username }}">
+                        {{ actions.link(path('user_admin_show', {'id': user.id}), 'btnShow', 'eye', user.username) }}
+                        {{ actions.link(path('user_admin_edit', {'id': user.id}), 'btnEdit', 'pen', user.username) }}
+                        {% if is_granted('ROLE_ALLOWED_TO_SWITCH') %}
+                            {{ actions.link(path('home', {'_switch_user': user.username}), 'Impersonate', 'user-secret', user.username) }}
+                        {% endif %}
+                    </div>
                 </td>
             </tr>
         {% else %}
@@ -100,6 +83,7 @@
         {% endfor %}
         </tbody>
     </table>
+    </div>
 
     {# display navigation #}
     <div class="navigation">

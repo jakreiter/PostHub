@@ -3,6 +3,7 @@
 {% block title %}Import{% endblock %}
 
 {% block body %}
+    {% import 'components/table_actions.html.twig' as actions %}
     <h1>Import</h1>
 
 
@@ -34,17 +35,12 @@
                     <td>{{ result.date_added }}</td>
                     <td>{{ result.title }}</td>
                     <td>{{ result.reason }}</td>
-                    <td><span class="nobr">
-                    {% if result.letter  %}
-                        <a href="{{ path('letter_admin_show', {'id': result.letter.id}) }}"
-                       class="btn btn-sm btn-success" title="{{ "btnShow"|trans }}">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                                                     class="bi bi-eye-fill" viewBox="0 0 16 16">
-                          <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/>
-                          <path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8zm8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/>
-                        </svg> </a>
-                    {% endif %}
-                    </span>
+                    <td class="px-1 text-center">
+                        <div class="btn-group btn-group-sm" role="group" aria-label="{{ 'Actions'|trans }} · {{ result.title }}">
+                            {% if result.letter  %}
+                                {{ actions.link(path('letter_admin_show', {'id': result.letter.id}), 'btnShow', 'eye', result.title) }}
+                            {% endif %}
+                        </div>
                     </td>
                 </tr>
             {% else %}

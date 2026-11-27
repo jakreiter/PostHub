@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="{{ app.request.locale|replace({'_': '-'}) }}">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}{{ application_name }}{% endblock %}</title>
 
     {% block stylesheets %}
@@ -19,7 +20,7 @@
 {% include 'navbar.html.twig' %}
 {% endblock %}
 
-<div class="main_content">
+<main class="main_content">
     {% for flash_message in app.session.flashbag.get('danger') %}
         <div class="alert alert-danger alert-dismissible niezaszer" role="alert">
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
@@ -46,7 +47,7 @@
     {% endfor %}
     {% block body %}
     {% endblock %}
-</div>
+</main>
 
 </body>
 </html>

@@ -3,47 +3,22 @@
 {% block title %}{{ "Scan report"|trans }}{% endblock %}
 
 {% block body %}
+    {% import 'components/table_actions.html.twig' as actions %}
     <h1>{{ "Scan report"|trans }}</h1>
 
     <p><a href="{{ path('organization_admin_new') }}" class="btn btn-success">{{ "Create new"|trans }}</a>
     </p>
 
 
-    {{ form_start(form, {'method': 'GET'}) }}
-
-    <div class="row">
-        <div class="col-md-2">
-            {{ form_row(form.name) }}
-        </div>
-        <div class="col-md-2">
-            {{ form_row(form.location) }}
-        </div>
-        <div class="col-md-2">
-            {{ form_row(form.scanPlan) }}
-        </div>
-
+    {{ form_start(form, {'method': 'GET', 'attr': {'class': 'form-panel filter-panel'}}) }}
+    <div class="field-grid filter-fields">
+        {{ form_row(form.name) }}
+        {{ form_row(form.location) }}
+        {{ form_row(form.scanPlan) }}
+        {{ form_row(form.orderedFrom) }}
+        {{ form_row(form.orderedTill) }}
     </div>
-    <div class="row">
-        <div class="col-md-3">
-            {{ form_row(form.orderedFrom) }}
-        </div>
-        <div class="col-md-3">
-            {{ form_row(form.orderedTill) }}
-        </div>
-
-        <div class="col-md-1">
-            <label style="min-width: 100px;"> &nbsp; </label>
-            <button class="btn btn-primary btn-block">{{ "Filter"|trans }}</button>
-
-        </div>
-        <div class="col-md-1">
-            <label style="min-width: 100px;"> &nbsp; </label>
-            <a href="{{ path('scan_report') }}"
-               class="btn btn-dark">{{ "Reset filter"|trans }}</a>
-
-        </div>
-    </div>
-
+    {{ include('components/filter_actions.html.twig', {reset_url: path('scan_report')}, with_context = false) }}
     {{ form_end(form) }}
 
 
@@ -58,7 +33,7 @@
             <th>{{ 'Created'|trans }}</th>
             <th class="text-end">{{ "numberOfScannedLetters"|trans }}</th>
             <th>{{ "scanLettersDue"|trans }}</th>
-            <th class="text-end">{{ "actions"|trans }}</th>
+            <th scope="col" class="text-center">{{ "Actions"|trans }}</th>
         </tr>
         </thead>
         <tbody>
@@ -78,13 +53,12 @@
                 <td class="text-end">{% if lettersPerOrgs[organization.id] is defined %}
                         {{ lettersPerOrgs[organization.id].due }}
                     {% endif %}</td>
-                <td>
-                    <a href="{{ path('organization_admin_show', {'id': organization.id}) }}"
-                       class="btn btn-sm btn-primary">{{ "btnShow"|trans }}</a>
-                    <a href="{{ path('organization_admin_edit', {'id': organization.id}) }}"
-                       class="btn btn-sm btn-primary">{{ "btnEdit"|trans }}</a>
-                    <a href="{{ path('letter_admin_index', {'fi[organization]': organization.id}) }}"
-                       class="btn btn-sm btn-secondary">{{ "Letters"|trans }}</a>
+                <td class="px-1 text-center">
+                    <div class="btn-group btn-group-sm" role="group" aria-label="{{ 'Actions'|trans }} · {{ organization.name }}">
+                        {{ actions.link(path('organization_admin_show', {'id': organization.id}), 'btnShow', 'eye', organization.name) }}
+                        {{ actions.link(path('organization_admin_edit', {'id': organization.id}), 'btnEdit', 'pen', organization.name) }}
+                        {{ actions.link(path('letter_admin_index', {'fi[organization]': organization.id}), 'Letters', 'envelope', organization.name) }}
+                    </div>
                 </td>
             </tr>
         {% else %}

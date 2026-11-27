@@ -3,6 +3,7 @@
 {% block title %}{{ organization.name }} - {{ "Notifications"|trans }}{% endblock %}
 
 {% block body %}
+    {% import 'components/table_actions.html.twig' as actions %}
     <h1><strong>{{ organization.name }}</strong> {{ "Notifications"|trans }}</h1>
 
 
@@ -14,7 +15,7 @@
             <th>{{ "Title"|trans }}</th>
             <th>{{ "Recipients"|trans }}</th>
             <th>{{ "MessageId"|trans }}</th>
-            <th></th>
+            <th scope="col" class="text-center">{{ "Actions"|trans }}</th>
         </tr>
         </thead>
         <tbody>
@@ -24,8 +25,11 @@
                 <td>{{ notification.title }}</td>
                 <td>{{ notification.recipient }}</td>
                 <td>{{ notification.sentMessageId }}</td>
-                <td><a href="{{ path('organization_notification_admin_show', {'organization': organization.id, 'notification': notification.id}) }}"
-                       class="btn btn-sm btn-primary">{{ "btnShow"|trans }}</a></td>
+                <td class="px-1 text-center">
+                    <div class="btn-group btn-group-sm" role="group" aria-label="{{ 'Actions'|trans }} · {{ notification.id }}">
+                        {{ actions.link(path('organization_notification_admin_show', {'organization': organization.id, 'notification': notification.id}), 'btnShow', 'eye', notification.id) }}
+                    </div>
+                </td>
             </tr>
         {% else %}
             <tr>

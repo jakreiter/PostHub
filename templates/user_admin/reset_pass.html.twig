@@ -5,7 +5,7 @@
 {% block body %}
     <h1>{{ "ResetPasswordTitle"|trans }} {{ "forUser"|trans }} <strong>{{ user }}</strong></h1>
 
-    {{ form_start(form) }}
+    {{ form_start(form, {'attr': {'class': 'form-panel account-panel'}}) }}
     {{ form_end(form) }}
 
 {% endblock %}

@@ -3,33 +3,18 @@
 {% block title %}{{ "Letters handover"|trans }} - {{ application_name }}{% endblock %}
 
 {% block body %}
+    {% import 'components/table_actions.html.twig' as actions %}
     <h1>{{ "Letters handover"|trans }}</h1>
 
-    {{ form_start(filterForm, {'method': 'GET'}) }}
-    <div class="row">
-        <div class="col-md-3">
-            {{ form_row(filterForm.organization) }}
-        </div>
-        <div class="col-md-3">
-            {{ form_row(filterForm.statuses) }}
-        </div>
+    {{ form_start(filterForm, {'method': 'GET', 'attr': {'class': 'form-panel filter-panel'}}) }}
+    <div class="field-grid filter-fields">
+        {{ form_row(filterForm.organization) }}
+        {{ form_row(filterForm.statuses) }}
         {% if filterForm.barcodes is defined %}
-        <div class="col-md-3">
             {{ form_row(filterForm.barcodes) }}
-        </div>
         {% endif %}
-        <div class="col-md-1">
-            <label style="min-width: 100px;"> &nbsp; </label>
-            <button class="btn btn-primary btn-block">{{ "Filter"|trans }}</button>
-
-        </div>
-        <div class="col-md-1">
-            <label style="min-width: 100px;"> &nbsp; </label>
-            <a href="{{ path('letter_admin_handover') }}"
-               class="btn btn-dark">{{ "Reset filter"|trans }}</a>
-
-        </div>
     </div>
+    {{ include('components/filter_actions.html.twig', {reset_url: path('letter_admin_handover')}, with_context = false) }}
     {{ form_end(filterForm) }}
 
     {% if selectForm is defined and selectForm.letters|length>0 %}
@@ -40,7 +25,8 @@
             <thead class="table-light">
             <tr>
                 <th>
-                    <input type="button" value="{{ "Check all"|trans }}" class="check btn btn-sm btn-success" /> {{ 'Title'|trans }}
+                    <button type="button" class="check btn btn-sm btn-light" title="{{ 'Check all'|trans }}"
+                            aria-label="{{ 'Check all'|trans }}"><i class="fas fa-check-double fa-fw" aria-hidden="true"></i></button> {{ 'Title'|trans }}
                 </th>
                 <th>
                     {{ 'Organization'|trans }}
@@ -59,7 +45,7 @@
                 <th>
                     {{ 'Created'|trans }}
                 </th>
-                <th>{{ "Actions"|trans }}</th>
+                <th scope="col" class="text-center">{{ "Actions"|trans }}</th>
             </tr>
             </thead>
             <tbody>
@@ -85,12 +71,11 @@
                     <td>{{ letter.barcodeNumber }}</td>
                     {% endif %}
                     <td>{{ letter.created ? letter.created|date('Y-m-d H:i') : '' }}</td>
-                    <td>
-                        <a href="{{ path('letter_admin_show', {'id': letter.id}) }}"
-                           class="btn btn-sm btn-success">{{ "btnShow"|trans }}</a>
-                        <a href="{{ path('letter_admin_edit', {'id': letter.id}) }}"
-                           class="btn btn-sm btn-primary">{{ "btnEdit"|trans }}</a>
-
+                    <td class="px-1 text-center">
+                        <div class="btn-group btn-group-sm" role="group" aria-label="{{ 'Actions'|trans }} · {{ letter.title }}">
+                            {{ actions.link(path('letter_admin_show', {'id': letter.id}), 'btnShow', 'eye', letter.title) }}
+                            {{ actions.link(path('letter_admin_edit', {'id': letter.id}), 'btnEdit', 'pen', letter.title) }}
+                        </div>
                     </td>
                 </tr>
 

@@ -1,0 +1,6 @@
+{% macro link(url, label, icon, record) %}
+    <a href="{{ url }}" class="btn btn-sm btn-light" title="{{ label|trans }}"
+       aria-label="{{ label|trans }} · {{ record }}">
+        <i class="fas fa-{{ icon }} fa-fw" aria-hidden="true"></i>
+    </a>
+{% endmacro %}
