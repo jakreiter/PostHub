@@ -26,6 +26,7 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use App\Model\TemplateCustomizer;
+use Doctrine\DBAL\LockMode;
 
 #[Route('/kadmin/letter')]
 class LetterAdminController extends AbstractController
@@ -64,7 +65,7 @@ class LetterAdminController extends AbstractController
     #[Route('/handover', name: 'letter_admin_handover', methods: ['GET', 'POST'])]
     public function lettersHandover(PaginatorInterface $paginator, EntityManagerInterface $em, Request $request, OrganizationRepository $organizationRepository, LetterStatusRepository $letterStatusRepository): Response
     {
-        $filter = ['statuses' => [$letterStatusRepository->find(4), $letterStatusRepository->find(6)]];
+        $filter = ['statuses' => [$letterStatusRepository->find(4, LockMode::NONE), $letterStatusRepository->find(6, LockMode::NONE)]];
         $filterForm = $this->createForm(LetterHandoverFilterType::class, $filter);
 
         $filterBuilder = $em->createQueryBuilder()
@@ -82,7 +83,7 @@ class LetterAdminController extends AbstractController
 
             $filter = $request->query->all($filterForm->getName());
             $filterForm->submit($filter);
-            $organization = $organizationRepository->find($filter['organization']);
+            $organization = $organizationRepository->find($filter['organization'], LockMode::NONE);
             $filterBuilder->andWhere('Letter.organization = :organization')->setParameter('organization', $organization);
             if (isset($filter['statuses']) && $filter['statuses']) {
                 $filterBuilder->andWhere('LetterStatus.id IN (:statuses)')->setParameter('statuses', $filter['statuses']);
@@ -110,14 +111,14 @@ class LetterAdminController extends AbstractController
 
                 $selectedLetters = $selectForm->get('letters')->getData();
                 if ($selectForm->get('changeStatusToGivenToTheRecipientBtn')->isClicked()) {
-                    $givenStatus = $letterStatusRepository->find(5);
+                    $givenStatus = $letterStatusRepository->find(5, LockMode::NONE);
                     foreach ($selectedLetters as $letter) {
                         /** @var Letter $letter */
                         $letter->setStatus($givenStatus);
                     }
                     $em->flush();
                 } else if ($selectForm->get('changeStatusToSentByTraditionalMailBtn')->isClicked()) {
-                    $givenStatus = $letterStatusRepository->find(7);
+                    $givenStatus = $letterStatusRepository->find(7, LockMode::NONE);
                     foreach ($selectedLetters as $letter) {
                         /** @var Letter $letter */
                         $letter->setStatus($givenStatus);

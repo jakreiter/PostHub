@@ -13,6 +13,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use App\Repository\LetterStatusRepository;
+use Doctrine\DBAL\LockMode;
 
 class LetterImport1Service
 {
@@ -48,10 +49,10 @@ class LetterImport1Service
 
     public function importLetters(int $registered_id, Organization $organization)
     {
-        $statusByOryginalId[100] = $this->letterStatusRepository->find(5); // w biurze
-        $statusByOryginalId[101] = $this->letterStatusRepository->find(6); // przekazana
-        $statusByOryginalId[102] = $this->letterStatusRepository->find(7); // w biurze/skan
-        $statusByOryginalId[109] = $this->letterStatusRepository->find(8); // wysłana pocztą
+        $statusByOryginalId[100] = $this->letterStatusRepository->find(5, LockMode::NONE); // w biurze
+        $statusByOryginalId[101] = $this->letterStatusRepository->find(6, LockMode::NONE); // przekazana
+        $statusByOryginalId[102] = $this->letterStatusRepository->find(7, LockMode::NONE); // w biurze/skan
+        $statusByOryginalId[109] = $this->letterStatusRepository->find(8, LockMode::NONE); // wysłana pocztą
 
         $em = $this->em;
         $sql = 'SELECT id_letter, status_dc, scan_dc, id_registered, id_resu, login, notified_by_email, title, company, passkey,

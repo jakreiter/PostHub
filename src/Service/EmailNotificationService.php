@@ -6,6 +6,7 @@ use App\Entity\Letter;
 use App\Entity\Notification;
 use App\Repository\LetterRepository;
 use App\Repository\OrganizationRepository;
+use Doctrine\DBAL\LockMode;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -85,7 +86,7 @@ class EmailNotificationService
             if ($this->output) $this->output->write("orgId: $orgId\t number of letters:<value>{$infoPerOrganization['letters']}</value> lastAttemptToSendNotification:<code>{$infoPerOrganization['lastAttemptToSendNotification']}</code>");
             if (!$infoPerOrganization['lastAttemptToSendNotification'] || new \DateTime($infoPerOrganization['lastAttemptToSendNotification']) < $oldEnough) {
                 if ($this->output) $this->output->writeln(" - <code>sending Notification</code>");
-                $organization = $this->organizationRepository->find($orgId);
+                $organization = $this->organizationRepository->find($orgId, LockMode::NONE);
                 if ($organization) {
 
                     $commaSeparatedEmails = '';

@@ -19,6 +19,7 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use App\Model\PassHelperTools;
+use Doctrine\DBAL\LockMode;
 use Symfony\Component\Mime\Email;
 
 #[Route('/me/user')]
@@ -101,7 +102,7 @@ class UserUserController extends AbstractController
             $newEmail = $form->get('newEmail')->getData();
 
             if ($newEmail) {
-                $requestedUser = $userRepository->find($user);
+                $requestedUser = $userRepository->find($user, LockMode::NONE);
                 $requestedUser->setNewEmail($newEmail);
                 $paschangeToken = StringTools::randomString();
                 $tokha = md5($paschangeToken);
@@ -181,7 +182,7 @@ class UserUserController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
 
             if ($requestedUser->getNewEmail()) {
-                $requestedUser = $userRepository->find($user);
+                $requestedUser = $userRepository->find($user, LockMode::NONE);
                 $requestedUser->setEmail($requestedUser->getNewEmail());
                 $requestedUser->setNewEmail(null);
                 $requestedUser->setNewEmailToken(null);
