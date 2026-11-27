@@ -6,11 +6,13 @@
     isolation: isolate;
     padding: .8rem clamp(1rem, 3.5vw, 4rem);
     border: 0;
-    background:
-      radial-gradient(ellipse at 18% 0%, #ffffff0c 0, transparent 42%),
-      radial-gradient(ellipse at 82% 100%, #00000018 0, transparent 48%),
-      repeating-linear-gradient(112deg, #ffffff03 0, #ffffff03 1px, transparent 1px, transparent 4px),
-      linear-gradient(110deg, #0c3025 0%, #164635 48%, #0d3327 100%);
+    background-color: #0c3025;
+    background-image:
+      linear-gradient(100deg, #092b2070 0%, #0b30245c 48%, #08271d78 100%),
+      url('../images/emerald-velvet-tile.png');
+    background-position: center, center 48%;
+    background-size: auto, 420px 420px;
+    background-repeat: no-repeat, repeat;
     box-shadow: 0 .7rem 1.8rem #102b211c;
     gap: 1.25rem;
 
@@ -171,7 +173,7 @@
 }
 
 @media screen {
-  .filter-panel, .editor-panel { max-width: 72rem; }
+  .editor-panel { max-width: 72rem; }
   .account-panel { max-width: 36rem; }
   .field-grid, .letter-fields {
     display: grid;
@@ -193,7 +195,38 @@
     margin-top: 1.25rem;
     .btn { padding-inline: 1.15rem; }
   }
-  .filter-panel .btn { white-space: nowrap; }
+  .filter-panel {
+    --filter-panel-padding: clamp(.85rem, 1.4vw, 1.25rem);
+    padding: var(--filter-panel-padding);
+
+    .filter-fields {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+      gap: .7rem .9rem;
+      margin-bottom: 0;
+    }
+    .form-actions {
+      margin-top: .85rem;
+      padding-top: .65rem;
+    }
+    .btn { white-space: nowrap; }
+  }
+  .filter-sprig {
+    --sprig-height: 2rem;
+    position: relative;
+    top: calc(var(--filter-panel-padding) - .4rem);
+    align-self: flex-end;
+    width: calc(3 * var(--sprig-height));
+    height: var(--sprig-height);
+    min-width: 0;
+    margin-left: calc(-1 * var(--filter-panel-padding));
+    margin-inline-end: auto;
+    // Offset the transparent margin so the stem starts at the panel edge.
+    background: url('../images/filter-sprig.png') calc(-.016 * var(--sprig-height)) center / contain no-repeat;
+    pointer-events: none;
+  }
+  @media (min-width: 1280px) {
+    .filter-sprig { --sprig-height: 4rem; }
+  }
   .form-panel, .letter-fields, .bg-page form {
     .form-control, .form-select, .select2-selection, .btn { min-height: 2.625rem; }
     .form-label, legend.col-form-label { margin-bottom: .4rem; font-weight: 600; }
@@ -217,8 +250,9 @@
     .multi-actions { flex-wrap: wrap; }
   }
   @media (max-width: 575px) {
-    .field-grid, .letter-fields, .multi-letters .multi-grid,
+    .field-grid, .filter-panel .filter-fields, .letter-fields, .multi-letters .multi-grid,
     .multi-letters .multi-grid.without-barcode { grid-template-columns: minmax(0, 1fr); }
+    .filter-sprig { display: none; }
     .form-actions > .btn { flex: 1 1 auto; }
   }
 }
