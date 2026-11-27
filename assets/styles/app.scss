@@ -1,13 +1,41 @@
 $primary: #185744;
+$secondary: #675741;
+$success: #3f5635;
+$info: #766135;
+$warning: #e6cf91;
+$danger: #84343c;
+$light: #f6f0e4;
+$dark: #292e28;
+
 $body-color: #203a32;
-$border-color: #d6dfd8;
+$body-secondary-color: #605b4d;
+$body-secondary-bg: #eee6d6;
+$body-tertiary-bg: $light;
+$border-color: #d6cbb6;
 $font-family-sans-serif: "Inter", system-ui, sans-serif;
 $border-radius: .5rem;
-$input-focus-border-color: #41856a;
+$input-focus-border-color: #28674e;
+
+$info-text-emphasis: #534420;
+$info-bg-subtle: #ece4d2;
+$info-border-subtle: #c6b58f;
+$success-text-emphasis: #33492d;
+$success-bg-subtle: #e9efe3;
+$success-border-subtle: #a7b49c;
+$warning-text-emphasis: #654619;
+$warning-bg-subtle: #f7e9c6;
+$warning-border-subtle: #be9e5d;
+$danger-text-emphasis: #702932;
+$danger-bg-subtle: #f5e5e5;
+$danger-border-subtle: #cda1a4;
+
 @import '~bootstrap/scss/bootstrap';
 @import "~select2/src/scss/core";
 @import "~select2/src/scss/theme/classic/layout";
-@import '~select2-bootstrap-5-theme/dist/select2-bootstrap-5-theme.css';
+$s2bs5-border-color: #948874;
+$s2bs5-item-active-bg: #e9dabb;
+$s2bs5-item-hover-bg: #173f32;
+@import '~select2-bootstrap-5-theme/src/include-all';
 @import '~tablesorter/dist/css/theme.bootstrap_4.min.css';
 
 
@@ -307,9 +335,9 @@ div.statusDiv {
   .form-control, .form-select, .select2-selection { min-height: 32px; font-size: .875rem; }
   .form-control, .form-select { padding: .25rem .4rem; }
   .select2-container { width: 100% !important; }
-  .multi-message, .invalid-feedback, ul { color: #b02a37; font-size: .8rem; margin: 0; }
+  .multi-message, .invalid-feedback, ul { color: var(--bs-form-invalid-color); font-size: .8rem; margin: 0; }
   .multi-saved { display: flex; gap: 1rem; align-items: center; min-height: 32px; overflow: hidden; font-size: .875rem; }
-  .multi-saved strong { color: #198754; white-space: nowrap; }
+  .multi-saved strong { color: var(--bs-success); white-space: nowrap; }
   .multi-saved span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   @media (max-width: 991px) {
     .multi-toolbar { position: static; flex-wrap: wrap; }
@@ -321,3 +349,4 @@ div.statusDiv {
 }
 
 @import 'workspace';
+@import 'audit';

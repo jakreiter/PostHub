@@ -1,0 +1,39 @@
+@media screen {
+  // The audit bundle ships its own utility classes.
+  .audit-workspace {
+    .bg-white { background-color: var(--paper-light) !important; }
+    .bg-gray-50 { background-color: var(--paper); }
+    .bg-gray-100 { background-color: var(--paper-shade); }
+    .bg-gray-200 { background-color: var(--paper-border); }
+    .ring-white { --tw-ring-color: var(--paper-light); }
+
+    :is(.border-gray-200, .border-gray-300) { border-color: var(--paper-border) !important; }
+    :is(.text-gray-400, .text-gray-500) { color: var(--bs-secondary-color); }
+    :is(.text-gray-700, .text-gray-900) { color: var(--bs-body-color); }
+    .text-gray-200 { color: var(--paper-border); }
+    .text-gray-300 { color: var(--field-border); }
+
+    :is(.bg-blue-400, .bg-purple-500) { background-color: var(--forest); }
+    .bg-green-400 { background-color: var(--bs-success); }
+    .bg-red-400 { background-color: var(--bs-danger); }
+    .bg-red-300 { background-color: var(--bs-danger-text-emphasis); }
+    .bg-yellow-400 {
+      background-color: var(--bs-warning);
+      color: var(--bs-warning-text-emphasis) !important;
+    }
+    :is(.bg-gray-400, .bg-gray-500) { background-color: var(--bs-secondary); }
+
+    :is(.text-pink-500, .text-indigo-600) { color: var(--brass-engraving); }
+    .text-blue-500 { color: var(--forest); }
+    .text-green-500 { color: var(--bs-success-text-emphasis); }
+    .text-red-500 { color: var(--bs-danger-text-emphasis); }
+    .bg-indigo-50 { background-color: var(--bs-info-bg-subtle); }
+    .border-indigo-500 { border-color: var(--brass) !important; }
+
+    :is(.hover\:bg-blue-50, .hover\:bg-gray-50):hover { background-color: var(--paper-shade); }
+    .group:hover .group-hover\:bg-blue-100 { background-color: var(--bs-info-bg-subtle); }
+    :is(.hover\:border-blue-300, .hover\:border-blue-400):hover,
+    .group:hover .group-hover\:border-blue-200 { border-color: var(--brass) !important; }
+    :is(.hover\:text-gray-500, .hover\:text-gray-700, .hover\:text-blue-500):hover { color: var(--forest); }
+  }
+}
