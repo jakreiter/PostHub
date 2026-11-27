@@ -35,9 +35,6 @@
             <th{% if pagination.isSorted('User.lastName') %} class="sorted"{% endif %}>
                 {{ knp_pagination_sortable(pagination, 'Last name'|trans, 'User.lastName') }}
             </th>
-            <th{% if pagination.isSorted('User.email') %} class="sorted"{% endif %}>
-                {{ knp_pagination_sortable(pagination, 'Email'|trans, 'User.email') }}
-            </th>
             <th{% if pagination.isSorted('User.enabled') %} class="sorted"{% endif %}>
                 {{ knp_pagination_sortable(pagination, 'Enabled'|trans, 'User.enabled') }}
             </th>
@@ -55,10 +52,9 @@
         {% for user in users %}
             <tr>
                 <td>{{ user.id }}</td>
-                <td>{{ user.username }}</td>
+                <td>{{ user.email }}</td>
                 <td>{{ user.firstName }}</td>
                 <td>{{ user.lastName }}</td>
-                <td>{{ user.email }}</td>
                 <td>{{ user.enabled ? 'Yes' : 'No' }}</td>
                 <td>{% for role in user.roles %}
                         <span class="badge bg-info">{{ role|trans }}</span>
@@ -78,7 +74,7 @@
             </tr>
         {% else %}
             <tr>
-                <td colspan="17">no records found</td>
+                <td colspan="9">no records found</td>
             </tr>
         {% endfor %}
         </tbody>

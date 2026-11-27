@@ -1,81 +1,106 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ "Letter"|trans }}{% endblock %}
+{% block title %}{{ letter.title ? letter.title ~ ' · ' : '' }}{{ 'Letter'|trans }}{% endblock %}
 
 {% block body %}
-    <h1>{{ "Letter"|trans }}</h1>
-    <div class="container-fluid">
-        <table class="table">
-            <tbody>
-            <tr>
-                <th>{{ "Id"|trans }}Id</th>
-                <td>{{ letter.id }}</td>
-            </tr>
-            <tr>
-                <th>{{ "Foreign id"|trans }}</th>
-                <td>{{ letter.foreignId }}</td>
-            </tr>
-            <tr>
-                <th>{{ "Title"|trans }}</th>
-                <td>{{ letter.title }}</td>
-            </tr>
-            <tr>
-                <th>{{ "Status"|trans }}</th>
-                <td>{{ letter.status }}</td>
-            </tr>
-            {% if use_barcodes %}
-            <tr>
-                <th>{{ "Barcode"|trans }}</th>
-                <td>{{ letter.barcodeNumber }}</td>
-            </tr>
-            {% endif %}
-            <tr>
-                <th>{{ "Organization"|trans }}</th>
-                <td><a href="{{ path('organization_admin_show', {'id': letter.organization.id}) }}"
-                       class="">{{ letter.organization }}</a></td>
-            </tr>
-            <tr>
-                <th>{{ "Location"|trans }}</th>
-                <td>{% if letter.organization %}{{ letter.organization.location }}{% endif %}</td>
-            </tr>
-            <tr>
-                <th>{{ "Scan"|trans }}</th>
-                <td>{% if letter.originalName %}
-                    <a href="{{ path('letter_file_download', {'id': letter.id}) }}"
-                       class="">{{ letter.originalName }}</a>
+    <article class="letter-detail" aria-labelledby="letter-title">
+        <a class="letter-back" href="{{ path('letter_admin_index') }}">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+            {{ 'Back to list'|trans }}
+        </a>
+
+        <header class="letter-heading">
+            <div>
+                <div class="letter-heading-meta">
+                    <span>{{ 'Letter'|trans }}</span>
+                    {% if letter.status %}
+                        <span class="letter-status">
+                            <span class="visually-hidden">{{ 'Status'|trans }} </span>
+                            {{ letter.status.name|trans }}
+                        </span>
                     {% endif %}
-                </td>
-            </tr>
-            <tr>
-                <th>{{ "Created"|trans }}</th>
-                <td>{{ letter.created ? letter.created|date('Y-m-d H:i:s') : '' }}</td>
-            </tr>
-            <tr>
-                <th>{{ "Updated"|trans }}</th>
-                <td>{{ letter.updated ? letter.updated|date('Y-m-d H:i:s') : '' }}</td>
-            </tr>
-            </tbody>
-        </table>
-    </div>
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-md-2">
-                <a href="{{ path('letter_admin_index') }}"
-                   class="btn btn-secondary btn-block">{{ "Back to list"|trans }}</a>
+                </div>
+                <h1 id="letter-title">{{ letter.title|default('Letter'|trans) }}</h1>
             </div>
-            <div class="col-md-2">
-                <a href="{{ path('dh_auditor_show_entity_history', {'id': letter.id, 'entity': 'App-Entity-Letter'}) }}"
-                   class="btn btn-outline-info btn-block">{{ "Audit"|trans }}</a>
-            </div>
-            <div class="col-md-2">
-                {{ include('letter/_delete_form.html.twig') }}
-            </div>
-            <div class="col-md-2">
-                <a href="{{ path('letter_admin_edit', {'id': letter.id}) }}"
-                   class="btn btn-primary btn-block">{{ "Edit"|trans }}</a>
-            </div>
+            <a class="btn btn-light" href="{{ path('letter_admin_edit', {'id': letter.id}) }}">
+                <i class="fas fa-pen me-1" aria-hidden="true"></i>
+                {{ 'Edit'|trans }}
+            </a>
+        </header>
+
+        <div class="letter-detail-grid">
+            <section class="letter-detail-panel" aria-labelledby="letter-record-title">
+                <h2 id="letter-record-title">{{ 'Letter details'|trans }}</h2>
+                <dl class="letter-metadata">
+                    <div>
+                        <dt>{{ 'Organization'|trans }}</dt>
+                        <dd>
+                            {% if letter.organization %}
+                                <a href="{{ path('organization_admin_show', {'id': letter.organization.id}) }}">{{ letter.organization }}</a>
+                            {% else %}
+                                —
+                            {% endif %}
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>{{ 'Location'|trans }}</dt>
+                        <dd>{{ letter.organization ? letter.organization.location|default('—') : '—' }}</dd>
+                    </div>
+                    <div>
+                        <dt>{{ 'Id'|trans }}</dt>
+                        <dd class="font-monospace">{{ letter.id }}</dd>
+                    </div>
+                    <div>
+                        <dt>{{ 'Foreign id'|trans }}</dt>
+                        <dd>{{ letter.foreignId ?? '—' }}</dd>
+                    </div>
+                    {% if use_barcodes %}
+                        <div>
+                            <dt>{{ 'Barcode'|trans }}</dt>
+                            <dd class="font-monospace">{{ letter.barcodeNumber|default('—') }}</dd>
+                        </div>
+                    {% endif %}
+                    <div>
+                        <dt>{{ 'Created'|trans }}</dt>
+                        <dd>
+                            {% if letter.created %}
+                                <time datetime="{{ letter.created|date('c') }}">{{ letter.created|date('Y-m-d H:i:s') }}</time>
+                            {% else %}
+                                —
+                            {% endif %}
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>{{ 'Updated'|trans }}</dt>
+                        <dd>
+                            {% if letter.updated %}
+                                <time datetime="{{ letter.updated|date('c') }}">{{ letter.updated|date('Y-m-d H:i:s') }}</time>
+                            {% else %}
+                                —
+                            {% endif %}
+                        </dd>
+                    </div>
+                </dl>
+            </section>
+
+            <section class="letter-detail-panel letter-scan" aria-labelledby="letter-scan-title">
+                <span class="letter-scan-icon" aria-hidden="true"><i class="fas fa-file-lines"></i></span>
+                <h2 id="letter-scan-title">{{ 'Scan file'|trans }}</h2>
+                {% if letter.fileName and letter.originalName %}
+                    <p>{{ letter.originalName }}</p>
+                    <a class="btn btn-primary" href="{{ path('letter_file_download', {'id': letter.id}) }}">
+                        {{ 'Open scan'|trans }}
+                    </a>
+                {% else %}
+                    <p>{{ 'No scan available'|trans }}</p>
+                {% endif %}
+            </section>
         </div>
-    </div>
 
-
+        <footer class="letter-detail-actions">
+            <a href="{{ path('dh_auditor_show_entity_history', {'id': letter.id, 'entity': 'App-Entity-Letter'}) }}"
+               class="btn btn-outline-info">{{ 'Audit'|trans }}</a>
+            {{ include('letter/_delete_form.html.twig') }}
+        </footer>
+    </article>
 {% endblock %}

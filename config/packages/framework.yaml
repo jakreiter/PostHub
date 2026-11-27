@@ -16,4 +16,5 @@ framework:
     #fragments: true
     php_errors:
         log: true
-    ide: 'phpstorm://open?url=file://%%f&line=%%l&/home/weber/posthub>C:\Users\jkb\PhpstormProjects\posthub'
+    # ide: 'phpstorm://open?url=file://%%f&line=%%l&/home/weber/posthub>C:\Users\jkb\PhpstormProjects\posthub'
+    ide: 'Q3a-Symfony2ide://open/?connect_to=WSL&dist=Ubuntu&project_path=/home/z0/projects/post-hub&file=%%f&line=%%l'

@@ -348,6 +348,131 @@
     row-gap: .3rem;
   }
 
+  .letter-detail {
+    max-width: 74rem;
+    margin-inline: auto;
+    overflow-wrap: anywhere;
+
+    h2 {
+      margin-bottom: 1rem;
+      color: var(--forest);
+      font: 500 1.85rem/1.1 "Instrument Serif", Georgia, serif;
+    }
+  }
+  .letter-back {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    text-underline-offset: .2em;
+  }
+  .letter-heading {
+    --focus-green: #ffe1a3;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.1rem 1.5rem;
+    padding: clamp(1.15rem, 3vw, 2.35rem);
+    background: radial-gradient(ellipse at 4% 0%, #37614d, transparent 65%),
+      linear-gradient(120deg, #194636, #0e3025);
+    border: 1px solid var(--brass);
+    border-radius: .8rem;
+    box-shadow: inset 0 0 0 4px #efdfb210, var(--paper-shadow);
+
+    > div {
+      min-width: 0;
+      flex: 1 1 16rem;
+    }
+    h1 {
+      margin: .6rem 0 0;
+      color: #fff6e2;
+    }
+  }
+  .letter-heading-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .45rem .8rem;
+    color: #f3e0b6;
+    font-size: .875rem;
+    font-weight: 600;
+  }
+  .letter-status {
+    padding: .15rem .65rem;
+    border: 1px solid #c6a874;
+    border-radius: 2rem;
+    color: #fff6e2;
+    background-color: #102e24;
+  }
+  .letter-detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 1rem;
+    margin-block: 1rem;
+  }
+  .letter-detail-panel {
+    min-width: 0;
+    padding: clamp(1rem, 2.5vw, 1.75rem);
+    border: 1px solid var(--paper-border);
+    border-radius: .7rem;
+    background: linear-gradient(var(--paper-light), var(--paper));
+    box-shadow: var(--paper-shadow);
+  }
+  .letter-metadata {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.25rem;
+    margin: 0;
+
+    > div {
+      border-top: 1px solid var(--paper-border);
+      padding-block: .65rem;
+    }
+    dt {
+      color: var(--bs-secondary-color);
+      font-size: .85rem;
+    }
+    dd { margin: .2rem 0 0; }
+  }
+  .letter-scan {
+    align-self: start;
+    background: linear-gradient(150deg, var(--paper-light), #f4ecdb);
+
+    h2 { margin-bottom: .45rem; }
+    p {
+      margin-bottom: .85rem;
+      color: var(--bs-secondary-color);
+    }
+    p:last-child { margin-bottom: 0; }
+  }
+  .letter-scan-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 2.65rem;
+    aspect-ratio: 1;
+    margin-bottom: .75rem;
+    border: 1px solid var(--brass);
+    border-radius: 50%;
+    color: var(--brass-engraving);
+    background-color: #f4e7c9;
+  }
+  .letter-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: .65rem;
+  }
+  @media (max-width: 767.98px) {
+    .letter-detail-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 575.98px) {
+    .letter-metadata { grid-template-columns: minmax(0, 1fr); }
+  }
+
   .signin {
     display: grid;
     grid-template-columns: 1.05fr 1fr;
