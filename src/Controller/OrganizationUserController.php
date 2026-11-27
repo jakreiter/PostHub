@@ -8,6 +8,7 @@ use App\Form\OrganizationSelfType;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Component\Routing\Attribute\Route;
 
 
@@ -25,7 +26,7 @@ class OrganizationUserController extends AbstractController
     }
 
     #[Route('{id}/edit', name: 'organization_user_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, Organization $organization): Response
+    public function edit(Request $request, #[MapEntity(id: 'id')] Organization $organization): Response
     {
 
         if ($organization->getOwner()!=$this->getUser()) {

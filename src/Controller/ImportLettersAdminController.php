@@ -10,22 +10,10 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\String\Slugger\SluggerInterface;
-use Symfony\Component\Mailer\Transport\TransportInterface;
-use Symfony\Contracts\Translation\TranslatorInterface;
 
 #[Route('/kadmin/import')]
 class ImportLettersAdminController extends AbstractController
 {
-
-    public function __construct(SluggerInterface $slugger, TransportInterface $mailer, TranslatorInterface $translator)
-    {
-        $this->slugger = $slugger;
-        $this->mailer = $mailer;
-        $this->translator = $translator;
-    }
-
-
     #[Route('/letters1', name: 'admin_letters_import1', methods: ['GET', 'POST'])]
     public function import1(EntityManagerInterface $em, Request $request, LetterImport1Service $letterImportService): Response
     {

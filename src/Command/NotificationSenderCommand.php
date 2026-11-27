@@ -3,6 +3,7 @@
 namespace App\Command;
 
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -10,11 +11,9 @@ use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use App\Model\ConsoleTools;
 use App\Service\EmailNotificationService;
 
+#[AsCommand(name: 'app:notification_sender')]
 class NotificationSenderCommand extends Command
 {
-// the name of the command (the part after "bin/console")
-    protected static $defaultName = 'app:notification_sender';
-
     private $em;
     private $emailNotificationService;
 
@@ -26,7 +25,7 @@ class NotificationSenderCommand extends Command
         parent::__construct();
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         $this
             ->setDescription('NotificationSenderCommand')

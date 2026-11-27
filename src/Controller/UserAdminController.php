@@ -21,6 +21,7 @@ use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Message;
 use Symfony\Component\Mime\Email;
 use Symfony\Component\Mime\Address;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
@@ -142,7 +143,7 @@ class UserAdminController extends AbstractController
     }
 
     #[Route('/{id}', name: 'user_admin_show', methods: ['GET'])]
-    public function show(User $user): Response
+    public function show(#[MapEntity(id: 'id')] User $user): Response
     {
         return $this->render('user_admin/show.html.twig', [
             'user' => $user,
@@ -151,7 +152,7 @@ class UserAdminController extends AbstractController
 
     #[Route('/{id}/reset_password', name: 'user_admin_reset_password', methods: ['GET', 'POST'])]
     #[IsGranted('ROLE_ADMIN')]
-    public function resetPasswordAd(Request $request, User $user, UserPasswordHasherInterface $hasher,
+    public function resetPasswordAd(Request $request, #[MapEntity(id: 'id')] User $user, UserPasswordHasherInterface $hasher,
                                     TranslatorInterface $translator, MailerInterface $mailer): Response
     {
 
@@ -205,7 +206,7 @@ class UserAdminController extends AbstractController
 
     #[Route('/{id}/change_password', name: 'user_admin_change_password', methods: ['GET', 'POST'])]
     #[IsGranted('ROLE_NON_EXISTING_ADMIN')]
-    public function changePassword(Request $request, User $user, UserPasswordHasherInterface $hasher,
+    public function changePassword(Request $request, #[MapEntity(id: 'id')] User $user, UserPasswordHasherInterface $hasher,
                                    TranslatorInterface $translator): Response
     {
 
@@ -257,7 +258,7 @@ class UserAdminController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'user_admin_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, User $user, TranslatorInterface $translator): Response
+    public function edit(Request $request, #[MapEntity(id: 'id')] User $user, TranslatorInterface $translator): Response
     {
         $form = $this->createForm(UserType::class, $user);
         $form->handleRequest($request);
@@ -275,7 +276,7 @@ class UserAdminController extends AbstractController
     }
 
     #[Route('/{id}', name: 'user_admin_delete', methods: ['POST'])]
-    public function delete(Request $request, User $user): Response
+    public function delete(Request $request, #[MapEntity(id: 'id')] User $user): Response
     {
         if ($this->isCsrfTokenValid('delete' . $user->getId(), $request->request->get('_token'))) {
             $this->em->remove($user);

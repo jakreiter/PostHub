@@ -9,6 +9,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\ResponseHeaderBag;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -28,7 +29,7 @@ class DownloadController extends AbstractController
     }
 
     #[Route('/letter_nl:{id}:{rapas}', name: 'letter_file_download_for_not_logged_in', methods: ['GET'])]
-    public function downloadActionForNotLoggedInUser(Letter $letter, $rapas, Security $security): Response
+    public function downloadActionForNotLoggedInUser(#[MapEntity(id: 'id')] Letter $letter, $rapas, Security $security): Response
     {
 
         if (
@@ -48,7 +49,7 @@ class DownloadController extends AbstractController
 
     #[Route('/letter:{id}', name: 'letter_file_download', methods: ['GET'])]
     #[IsGranted('ROLE_USER')]
-    public function downloadActionForLoggedInUser(Letter $letter, Security $security): Response
+    public function downloadActionForLoggedInUser(#[MapEntity(id: 'id')] Letter $letter, Security $security): Response
     {
 
         if (
@@ -69,7 +70,7 @@ class DownloadController extends AbstractController
 
     #[Route('/kadmin/delfile:{id}', name: 'letter_file_delete', methods: ['DELETE'])]
     #[IsGranted('ROLE_ADMIN')]
-    public function delete(Request $request, Letter $letter): Response
+    public function delete(Request $request, #[MapEntity(id: 'id')] Letter $letter): Response
     {
         if ($this->isCsrfTokenValid('delete' . $letter->getId(), $request->request->get('_token'))) {
 

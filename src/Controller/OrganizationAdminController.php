@@ -14,6 +14,7 @@ use App\Service\EmailNotificationService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\HttpFoundation\JsonResponse;
 
@@ -250,7 +251,7 @@ class OrganizationAdminController extends AbstractController
     }
 
     #[Route('/{id}', name: 'organization_admin_show', methods: ['GET'])]
-    public function show(Organization $organization): Response
+    public function show(#[MapEntity(id: 'id')] Organization $organization): Response
     {
         return $this->render('organization_admin/show.html.twig', [
             'organization' => $organization,
@@ -258,7 +259,7 @@ class OrganizationAdminController extends AbstractController
     }
 
     #[Route('/{id}/notifications', name: 'organization_notifications_admin_show', methods: ['GET'])]
-    public function showNotifications(Organization $organization): Response
+    public function showNotifications(#[MapEntity(id: 'id')] Organization $organization): Response
     {
         return $this->render('organization_admin/notifications.html.twig', [
             'organization' => $organization,
@@ -266,7 +267,7 @@ class OrganizationAdminController extends AbstractController
     }
 
     #[Route('/{organization}/notification/{notification}', name: 'organization_notification_admin_show', methods: ['GET'], requirements: ['organization' => '\d+', 'notification' => '\d+'])]
-    public function showNotification(Organization $organization, Notification $notification): Response
+    public function showNotification(#[MapEntity(id: 'organization')] Organization $organization, #[MapEntity(id: 'notification')] Notification $notification): Response
     {
         if ($notification->getOrganization()!=$organization) {
             $response = $this->render('security/access_denied.html.twig');
@@ -280,7 +281,7 @@ class OrganizationAdminController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'organization_admin_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, Organization $organization): Response
+    public function edit(Request $request, #[MapEntity(id: 'id')] Organization $organization): Response
     {
         $form = $this->createForm(OrganizationType::class, $organization);
         $form->handleRequest($request);
@@ -298,7 +299,7 @@ class OrganizationAdminController extends AbstractController
     }
 
     #[Route('/{id}', name: 'organization_admin_delete', methods: ['POST'])]
-    public function delete(Request $request, Organization $organization): Response
+    public function delete(Request $request, #[MapEntity(id: 'id')] Organization $organization): Response
     {
         if ($this->isCsrfTokenValid('delete' . $organization->getId(), $request->request->get('_token'))) {
             $this->em->remove($organization);

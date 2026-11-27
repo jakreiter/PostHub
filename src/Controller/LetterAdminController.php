@@ -8,6 +8,7 @@ use App\Service\EmailNotificationService;
 use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Component\HttpFoundation\File\Exception\FileException;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -257,7 +258,7 @@ class LetterAdminController extends AbstractController
     }
 
     #[Route('/show:{id}', name: 'letter_admin_show', methods: ['GET'])]
-    public function show(Letter $letter): Response
+    public function show(#[MapEntity(id: 'id')] Letter $letter): Response
     {
         return $this->render('letter/show.html.twig', [
             'letter' => $letter,
@@ -266,7 +267,7 @@ class LetterAdminController extends AbstractController
 
 
     #[Route('/edit:{id}', name: 'letter_admin_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, Letter $letter, FileLetterService $letterService): Response
+    public function edit(Request $request, #[MapEntity(id: 'id')] Letter $letter, FileLetterService $letterService): Response
     {
         $form = $this->createForm(LetterType::class, $letter);
         $form->handleRequest($request);
@@ -367,7 +368,7 @@ class LetterAdminController extends AbstractController
     }
 
     #[Route('/delete:{id}', name: 'letter_admin_delete', methods: ['POST'])]
-    public function delete(Request $request, Letter $letter, FileLetterService $fileLetterService): Response
+    public function delete(Request $request, #[MapEntity(id: 'id')] Letter $letter, FileLetterService $fileLetterService): Response
     {
         if ($this->isCsrfTokenValid('delete' . $letter->getId(), $request->request->get('_token'))) {
             $fileLetterService->deleteFile($letter);

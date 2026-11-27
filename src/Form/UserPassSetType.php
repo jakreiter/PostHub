@@ -11,7 +11,7 @@ use Symfony\Component\Validator\Constraints\Length;
 
 class UserPassSetType extends AbstractType
 {
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
             ->add('newPassword', PasswordType::class, ['constraints' => new Length(['min' => $_ENV['MIN_PASSWORD_LENGTH']])])
@@ -20,7 +20,7 @@ class UserPassSetType extends AbstractType
         ;
     }
 
-    public function configureOptions(OptionsResolver $resolver)
+    public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
 

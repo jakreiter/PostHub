@@ -9,6 +9,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Component\Routing\Attribute\Route;
 
 #[Route('kadmin/scan_plan')]
@@ -43,7 +44,7 @@ class ScanPlanAdminController extends AbstractController
     }
 
     #[Route('/{id}', name: 'scan_plan_admin_show', methods: ['GET'])]
-    public function show(ScanPlan $scanPlan): Response
+    public function show(#[MapEntity(id: 'id')] ScanPlan $scanPlan): Response
     {
         return $this->render('scan_plan_admin/show.html.twig', [
             'scan_plan' => $scanPlan,
@@ -51,7 +52,7 @@ class ScanPlanAdminController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'scan_plan_admin_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, ScanPlan $scanPlan, EntityManagerInterface $em): Response
+    public function edit(Request $request, #[MapEntity(id: 'id')] ScanPlan $scanPlan, EntityManagerInterface $em): Response
     {
         $form = $this->createForm(ScanPlanType::class, $scanPlan);
         $form->handleRequest($request);
@@ -69,7 +70,7 @@ class ScanPlanAdminController extends AbstractController
     }
 
     #[Route('/{id}', name: 'scan_plan_admin_delete', methods: ['POST'])]
-    public function delete(Request $request, ScanPlan $scanPlan, EntityManagerInterface $em): Response
+    public function delete(Request $request, #[MapEntity(id: 'id')] ScanPlan $scanPlan, EntityManagerInterface $em): Response
     {
         if ($this->isCsrfTokenValid('delete'.$scanPlan->getId(), $request->request->get('_token'))) {
             $em->remove($scanPlan);

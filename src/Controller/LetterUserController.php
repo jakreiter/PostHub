@@ -5,6 +5,7 @@ namespace App\Controller;
 use SortDirection;
 use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -20,7 +21,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 class LetterUserController extends AbstractController
 {
     #[Route('{id}/letters', name: 'letter_user_index', methods: ['GET'])]
-    public function index(Organization $organization, EntityManagerInterface $em, PaginatorInterface $paginator, Request $request): Response
+    public function index(#[MapEntity(id: 'id')] Organization $organization, EntityManagerInterface $em, PaginatorInterface $paginator, Request $request): Response
     {
 
         $user = $this->getUser();
@@ -76,7 +77,7 @@ class LetterUserController extends AbstractController
     }
 
     #[Route('{organization}/letter_order_scan:{letter}/', name: 'letter_user_order_scan', methods: ['GET', 'POST'], requirements: ['organization' => '\d+'])]
-    public function orderScanAction(Request $request, Letter $letter, TranslatorInterface $translator, EntityManagerInterface $em): Response
+    public function orderScanAction(Request $request, #[MapEntity(id: 'letter')] Letter $letter, TranslatorInterface $translator, EntityManagerInterface $em): Response
     {
         $form = $this->createForm(LetterOrderScanType::class, $letter);
         $form->handleRequest($request);
@@ -107,7 +108,7 @@ class LetterUserController extends AbstractController
 
     #[Route('{organization}/letter_show:{letter}/', name: 'letter_user_show', methods: ['GET'], requirements: ['organization' => '\d+'])]
     #[IsGranted('ROLE_USER')]
-    public function show(Organization $organization, Letter $letter): Response
+    public function show(#[MapEntity(id: 'organization')] Organization $organization, #[MapEntity(id: 'letter')] Letter $letter): Response
     {
         $user = $this->getUser();
         if ($organization->getOwner() != $user) {

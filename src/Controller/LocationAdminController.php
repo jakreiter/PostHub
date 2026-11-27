@@ -9,6 +9,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Component\Routing\Attribute\Route;
 
 #[Route('/kadmin/location')]
@@ -43,7 +44,7 @@ class LocationAdminController extends AbstractController
     }
 
     #[Route('/{id}', name: 'location_admin_show', methods: ['GET'])]
-    public function show(Location $location): Response
+    public function show(#[MapEntity(id: 'id')] Location $location): Response
     {
         return $this->render('location_admin/show.html.twig', [
             'location' => $location,
@@ -51,7 +52,7 @@ class LocationAdminController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'location_admin_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, Location $location, EntityManagerInterface $em): Response
+    public function edit(Request $request, #[MapEntity(id: 'id')] Location $location, EntityManagerInterface $em): Response
     {
         $form = $this->createForm(LocationType::class, $location);
         $form->handleRequest($request);
@@ -69,7 +70,7 @@ class LocationAdminController extends AbstractController
     }
 
     #[Route('/{id}', name: 'location_admin_delete', methods: ['POST'])]
-    public function delete(Request $request, Location $location, EntityManagerInterface $em): Response
+    public function delete(Request $request, #[MapEntity(id: 'id')] Location $location, EntityManagerInterface $em): Response
     {
         if ($this->isCsrfTokenValid('delete'.$location->getId(), $request->request->get('_token'))) {
             $em->remove($location);

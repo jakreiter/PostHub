@@ -14,6 +14,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Mailer\MailerInterface;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
@@ -163,7 +164,7 @@ class UserUserController extends AbstractController
 
 
     #[Route('/change_email_confirmation/i{id}/{tokha}', name: 'self_user_change_email_confirmation', methods: ['GET', 'POST'], requirements: ['id' => '\d+'])]
-    public function changeEmailConfirmation(User $requestedUser, $tokha, Request $request, TranslatorInterface $translator, UserRepository $userRepository): Response
+    public function changeEmailConfirmation(#[MapEntity(id: 'id')] User $requestedUser, $tokha, Request $request, TranslatorInterface $translator, UserRepository $userRepository): Response
     {
         $user = $this->getUser();
         if ($requestedUser != $this->getUser()) {

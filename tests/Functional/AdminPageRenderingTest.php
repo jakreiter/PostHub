@@ -5,6 +5,7 @@ namespace App\Tests\Functional;
 use App\Entity\Letter;
 use App\Entity\LetterStatus;
 use App\Entity\Location;
+use App\Entity\Notification;
 use App\Entity\Organization;
 use App\Entity\ScanPlan;
 use App\Entity\User;
@@ -12,12 +13,16 @@ use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Tools\SchemaTool;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 class AdminPageRenderingTest extends WebTestCase
 {
     private KernelBrowser $client;
     private EntityManagerInterface $entityManager;
     private array $metadata;
+    private int $organizationId;
+    private int $notificationId;
+    private string $letterId;
 
     protected function setUp(): void
     {
@@ -58,12 +63,18 @@ class AdminPageRenderingTest extends WebTestCase
             ->setOrganization($organization)
             ->setStatus($status)
             ->setCreated(new \DateTime('2025-01-01 12:00:00'));
+        $notification = (new Notification())
+            ->setOrganization($organization)
+            ->setTitle('Test notification');
 
-        foreach ([$admin, $status, $scanPlan, $location, $organization, $letter] as $entity) {
+        foreach ([$admin, $status, $scanPlan, $location, $organization, $letter, $notification] as $entity) {
             $this->entityManager->persist($entity);
         }
         $this->entityManager->flush();
 
+        $this->organizationId = $organization->getId();
+        $this->notificationId = $notification->getId();
+        $this->letterId = (string) $letter->getId();
         $this->client->loginUser($admin);
     }
 
@@ -88,6 +99,7 @@ class AdminPageRenderingTest extends WebTestCase
             '/kadmin/organization/',
             '/kadmin/location/',
             '/kadmin/scan_plan/',
+            '/kadmin/import/letters1',
         ];
 
         foreach ($pages as $page) {
@@ -96,5 +108,87 @@ class AdminPageRenderingTest extends WebTestCase
             self::assertResponseIsSuccessful(sprintf('GET %s should render successfully.', $page));
             self::assertSelectorExists('h1', sprintf('GET %s should render a page heading.', $page));
         }
+    }
+
+    public function testEntityRoutesResolveTheirExplicitIdentifiers(): void
+    {
+        $this->client->request('GET', '/kadmin/letter/show:'.$this->letterId);
+        self::assertResponseIsSuccessful();
+
+        $notifications = '/kadmin/organization/'.$this->organizationId.'/notification/';
+        $this->client->request('GET', $notifications.$this->notificationId);
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('body', 'Test notification');
+
+        $this->client->request('GET', $notifications.'0');
+        self::assertResponseStatusCodeSame(404);
+
+        $this->client->request('GET', '/org_'.$this->organizationId.'/letter_show:'.$this->letterId.'/');
+        self::assertResponseStatusCodeSame(403);
+
+        $this->client->request('POST', '/download/kadmin/delfile:'.$this->letterId, [
+            '_method' => 'DELETE',
+            '_token' => 'invalid',
+        ]);
+        self::assertResponseRedirects('/');
+
+        $this->client->request('GET', '/kadmin/letter/show:'.$this->letterId);
+        self::assertResponseIsSuccessful();
+    }
+
+    public function testUserCanOpenRoutesWithMappedEntitiesAfterLogin(): void
+    {
+        $organization = $this->entityManager->find(Organization::class, $this->organizationId);
+        $owner = (new User())
+            ->setEmail('owner@example.test')
+            ->setFirstName('Test')
+            ->setLastName('Owner')
+            ->setEnabled(true)
+            ->setRoles(['ROLE_USER'])
+            ->setNewEmail('changed@example.test')
+            ->setNewEmailToken('email-change-token');
+        $passwordHasher = static::getContainer()->get(UserPasswordHasherInterface::class);
+        $owner->setPassword($passwordHasher->hashPassword($owner, 'test-password'));
+        $organization->setOwner($owner);
+        $moderator = (new User())
+            ->setEmail('moderator@example.test')
+            ->setFirstName('Test')
+            ->setLastName('Moderator')
+            ->setEnabled(true)
+            ->setRoles(['ROLE_USER', 'ROLE_LOCATION_MODERATOR'])
+            ->setLocation($organization->getLocation());
+        $this->entityManager->persist($owner);
+        $this->entityManager->persist($moderator);
+        $this->entityManager->flush();
+        $ownerId = $owner->getId();
+
+        $this->client->loginUser($moderator);
+        $this->client->request('GET', '/download/letter:'.$this->letterId);
+        self::assertResponseStatusCodeSame(404);
+        $this->client->request('GET', '/kadmin/letter/show:'.$this->letterId);
+        self::assertResponseStatusCodeSame(403);
+
+        $this->client->restart();
+        $this->client->request('POST', '/login', [
+            '_username' => 'owner@example.test',
+            '_password' => 'test-password',
+        ]);
+        self::assertResponseRedirects();
+
+        $organizationPath = '/org_'.$this->organizationId;
+        $pages = [
+            $organizationPath.'/letters',
+            $organizationPath.'/letter_show:'.$this->letterId.'/',
+            $organizationPath.'/letter_order_scan:'.$this->letterId.'/',
+            '/me/user/change_email_confirmation/i'.$ownerId.'/'.md5('email-change-token'),
+        ];
+
+        foreach ($pages as $page) {
+            $this->client->request('GET', $page);
+            self::assertResponseIsSuccessful(sprintf('GET %s should render successfully.', $page));
+        }
+
+        $this->client->request('GET', '/download/letter:'.$this->letterId);
+        self::assertResponseStatusCodeSame(404);
     }
 }
