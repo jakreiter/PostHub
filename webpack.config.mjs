@@ -1,4 +1,5 @@
-const Encore = require('@symfony/webpack-encore');
+import { fileURLToPath } from 'node:url';
+import Encore from '@symfony/webpack-encore';
 
 // Manually configure the runtime environment if not already configured yet by the "encore" command.
 // It's useful when you use tools that rely on webpack.config.js file.
@@ -47,9 +48,13 @@ Encore
 
 
     // enables @babel/preset-env polyfills
-    .configureBabelPresetEnv((config) => {
-        config.useBuiltIns = 'usage';
-        config.corejs = 3;
+    .configureBabel((config) => {
+        config.targets = '>= 0%';
+        config.plugins.push(['babel-plugin-polyfill-corejs3', { method: 'usage-global', version: '3.0' }]);
+    })
+
+    .configureCssMinimizerPlugin((options, MinimizerPlugin) => {
+        options.minify = MinimizerPlugin.lightningCssMinify;
     })
 
     // enables Sass/SCSS support
@@ -76,13 +81,9 @@ Encore
 // pins jquery@4) to resolve to the single root jQuery, so plugins extend the
 // same `$.fn` that the application code uses.
 .addAliases({
-    jquery: require.resolve('jquery'),
+    jquery: fileURLToPath(import.meta.resolve('jquery')),
 })
 
 ;
-const config = Encore.getWebpackConfig();
-
-//config.devtool = '';
-
-module.exports = config;
+export default await Encore.getWebpackConfig();
 

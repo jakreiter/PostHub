@@ -147,7 +147,7 @@ docker compose --env-file .env.local up -d --no-deps php
 
 - PHP >= 8.2 with extensions: `ctype`, `curl`, `iconv`, `openssl`, `sysvsem`, `pdo_mysql`
 - Composer 2
-- Node.js + Yarn
+- Node.js 22.18+ (22.x), 24.11+ (24.x), or 26+ and Yarn Classic
 - MariaDB / MySQL
 
 ### Steps
